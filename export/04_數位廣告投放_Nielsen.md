@@ -1,6 +1,6 @@
 # 數位廣告投放監測（Nielsen AdIntel）
 
-> 來源：carmarket-pulse 儀表板，匯出日 2026-11-18
+> 來源：carmarket-pulse 儀表板，匯出日 2026-12-01
 > 金額單位為萬元（原始資料為千元，即 Nielsen 匯出的 Spend(000)）。2026/11 已完成全面正規化：1–5 月的 channels 原為 1/100 尺度、6 月的 totalSp 與 vehicles 原為 100 倍膨脹，均已校正，十個月的 totalSp／channels／vehicles 三欄現已一致，跨月可直接比較絕對金額。
 
 ## 2026年 1月（2026/01/01–01/31）
