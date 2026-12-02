@@ -210,7 +210,20 @@ const nieMonths = Object.keys(NIE);
       });
       md += `| ${label}（${desc}） | ${cells.join(' | ')} |\n`;
     });
-    md += `\n「其他 N 個版位」的彙總列無法拆分，小額場域可能低估。「無版面」只代表**在可監測場域**沒有版面——LINE、TikTok、GDN、8891／U-CAR 本來就不在監測範圍內。\n`;
+    // 其餘／未歸類：補上這一列各欄才加總到 100%，否則會誤以為剩下的錢沒花
+    const restCells = brands.map(b => {
+      const x = d[b];
+      if (!x || !x.channels || !x.totalSp) return '—';
+      let used = 0;
+      x.channels.forEach(c => {
+        if (/其他\s*\d+\s*個版位/.test(c.name)) return;
+        if (ARENAS.some(([, , f]) => f(c.name))) used += c.sp;
+      });
+      const p = Math.max(0, (x.totalSp - used) / x.totalSp * 100);
+      return p < 0.05 ? '0%' : p >= 1 ? `${p.toFixed(0)}%` : '<1%';
+    });
+    md += `| 其他／未歸類（入口首頁、生活社群，及無法拆分的彙總版位） | ${restCells.join(' | ')} |\n`;
+    md += `\n各欄加總為 100%。**2026/01–09 的版位名是彙總過的**（例如「Yahoo奇摩」混了汽車機車、新聞、首頁與運動，無法拆分），這些與「其他 N 個版位」的彙總列一併落在「其他／未歸類」，因此該期間各場域會系統性低估——**跨月比較請以 2026/10 之後為準**。「無版面」只代表在可監測場域沒有版面；LINE、TikTok、GDN、8891／U-CAR 本來就不在監測範圍內。\n`;
 
     md += `\n### 各品牌觀察\n\n`;
     brands.forEach(b => {
