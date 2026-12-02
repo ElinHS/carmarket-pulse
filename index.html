@@ -23,6 +23,15 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 #pageWrap{flex:1;overflow-y:auto;padding:20px 24px}
 .page{display:none}.page.active{display:block}
 .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+/* 數位廣告監測頁只有三個主區塊，收緊留白讓一眼看到的資訊更多 */
+#page-nielsen > .chart-card{padding:13px 16px;margin-bottom:10px}
+#page-nielsen > .chart-card > .card-header{margin-bottom:9px}
+#page-nielsen .nl-foot{margin-top:7px;padding-top:6px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.5}
+#page-nielsen #nielsenFocusGrid{align-items:start}
+#page-nielsen #nielsenVsReg td{padding:5px 12px}
+#page-nielsen #nielsenVsReg th{padding:6px 12px}
+#page-nielsen #nielsenArenaMap td{padding:6px 10px}
+#page-nielsen #nielsenArenaMap th{padding:6px 10px}
 .chart-card.full{width:100%}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
 .card-title{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--text2)}
@@ -290,7 +299,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     <div class="tab-group" id="nielsenPeriodGroup"></div>
   </div>
   <!-- 口徑提醒壓成一行：完整說明與各品牌涵蓋度移到參考數據區 -->
-  <div style="border-left:3px solid #fb923c;background:rgba(251,146,60,.06);border-radius:5px;padding:7px 13px;margin-bottom:14px;font-size:11px;color:#8896b0;line-height:1.6">
+  <div style="border-left:3px solid #fb923c;background:rgba(251,146,60,.06);border-radius:5px;padding:6px 12px;margin-bottom:10px;font-size:11px;color:#8896b0;line-height:1.55">
     <b style="color:#fb923c;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">口徑</b>　AdIntel 只看得到<b style="color:#b0b8cc">監測站台上的 Display／Video 版面</b>，不含 LINE、搜尋廣告、Google 聯播網、8891／U-CAR、車媒業配與 KOL。<b style="color:#fbbf24">金額不可當預算讀，請看版位與車款。</b><span style="color:var(--text3)">　完整說明與各品牌監測涵蓋度見下方「參考數據」。</span>
   </div>
   <!-- 三個主區塊：把重心從「花多少錢」轉到 AdIntel 真正可靠的維度 —— 推什麼車、在哪裡有版面、賣得如何 -->
@@ -300,9 +309,9 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
       <span class="card-tag">投放重心 · 佔各品牌監測投放比重</span>
     </div>
     <div id="nielsenFocusGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px"></div>
-    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.7">
+    <details class="nl-foot"><summary style="cursor:pointer;list-style:none;color:var(--text3)">ⓘ 口徑與讀法</summary><div style="padding-top:5px">
       ⓘ 讀法：看<b style="color:var(--text2)">順序與集中度</b>，不要看金額。某品牌把 99% 壓在一款車，代表當月只打那一仗；分散在三四款代表全車系鋪。
-    </div>
+    </div></details>
   </div>
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
@@ -310,10 +319,10 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
       <span class="card-tag">AdIntel 最可信的一張表</span>
     </div>
     <div id="nielsenArenaMap" style="overflow-x:auto"></div>
-    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.7">
+    <details class="nl-foot"><summary style="cursor:pointer;list-style:none;color:var(--text3)">ⓘ 口徑與讀法</summary><div style="padding-top:5px">
       ⓘ 各欄加總為 100%。1–11 月已於 2026/12 用逐日原始檔整批重建，<b style="color:var(--text2)">十一個月的版位名口徑一致，可直接跨月比較</b>。「其他／未歸類」為 Yahoo 運動／股市／首頁、痞客邦等泛眾觸及版位，以及各品牌第 11 名之後的長尾彙總——它們不是車主決策場域，不是漏抓。<br>
       ⚠ <b style="color:#fbbf24">LINE、TikTok、Threads、Google 聯播網（YouTube 以外）、8891／U-CAR／SUM 完全不在 AdIntel 監測範圍</b>，此表的「無版面」只代表「在可監測場域沒有版面」。
-    </div>
+    </div></details>
   </div>
   <!-- ④ 投了之後賣得如何？四戰場追蹤車款的投放 × 掛牌對照 -->
   <div class="chart-card full" style="margin-bottom:16px">
@@ -322,11 +331,11 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
       <span class="card-tag">投放 × 掛牌，同月對照</span>
     </div>
     <div id="nielsenVsReg" style="overflow-x:auto"></div>
-    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.7">
+    <details class="nl-foot"><summary style="cursor:pointer;list-style:none;color:var(--text3)">ⓘ 口徑與讀法</summary><div style="padding-top:5px">
       ⓘ 僅列四戰場追蹤車款（含 NISSAN 四車，即使零投放）。高／低投放以 <b style="color:var(--text2)">100 萬元</b> 為界，成長／下跌看掛牌 MoM 正負——<b style="color:var(--text2)">象限標籤是中性描述，不是因果判語</b>，級距冠軍只要 MoM 轉負也會落在下跌側。<br>
       ⓘ 一筆素材涵蓋兩款車時（如「馬自達CX-30/CX-5休旅車」）無法拆分，會同時計入兩款，故合計會略大於品牌總額。<br>
       ⚠ <b style="color:#fbbf24">這是同時性對照，不是因果</b>：掛牌同時受產品週期、交車排程與促銷影響，而監測投放又低估真實投放。請搭配競品掛牌比對頁的車款註記一起讀。
-    </div>
+    </div></details>
   </div>
   <!-- 以下為參考數據：全部在回答「誰花了多少錢／多便宜／多少曝光」，而本頁資料不適合跨品牌回答這類問題，故預設收合 -->
   <details id="nielsenRefDetails" style="margin-bottom:16px">
@@ -521,19 +530,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202g"></script>
-<script src="data/registrations.js?v=20261202g"></script>
-<script src="data/intel.js?v=20261202g"></script>
-<script src="data/promos.js?v=20261202g"></script>
-<script src="data/nielsen.js?v=20261202g"></script>
-<script src="data/strategy.js?v=20261202g"></script>
-<script src="data/q1_report.js?v=20261202g"></script>
-<script src="data/comp.js?v=20261202g"></script>
-<script src="data/kol.js?v=20261202g"></script>
-<script src="data/opview.js?v=20261202g"></script>
-<script src="data/launch.js?v=20261202g"></script>
-<script src="data/actions.js?v=20261202g"></script>
-<script src="data/models.js?v=20261202g"></script>
+<script src="data/creatives.js?v=20261202i"></script>
+<script src="data/registrations.js?v=20261202i"></script>
+<script src="data/intel.js?v=20261202i"></script>
+<script src="data/promos.js?v=20261202i"></script>
+<script src="data/nielsen.js?v=20261202i"></script>
+<script src="data/strategy.js?v=20261202i"></script>
+<script src="data/q1_report.js?v=20261202i"></script>
+<script src="data/comp.js?v=20261202i"></script>
+<script src="data/kol.js?v=20261202i"></script>
+<script src="data/opview.js?v=20261202i"></script>
+<script src="data/launch.js?v=20261202i"></script>
+<script src="data/actions.js?v=20261202i"></script>
+<script src="data/models.js?v=20261202i"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
@@ -1674,12 +1683,12 @@ function renderNielsenFocus(mo){
     if(!vs.length) return `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:11px 13px">
       <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:${b.color};margin-bottom:8px">${b.label}</div>
       <div style="font-size:10px;color:var(--text3)">本月無監測資料</div></div>`;
-    const rows=vs.slice(0,6).map(v=>{
+    const rows=vs.slice(0,5).map(v=>{
       const pct=tot>0?v.sp/tot*100:0;
       // 車款名去掉品牌前綴與「休旅車／汽車」後綴，列表才讀得快
       const nm=v.name.replace(/^(NISSAN|HONDA|TOYOTA|LEXUS|HINO|馬自達|現代|福特)\s*/,'')
                      .replace(/(休旅車|貨卡車|商旅車|電動汽車|汽車)$/,'')||v.name;
-      return `<div style="margin-bottom:6px">
+      return `<div style="margin-bottom:4px">
         <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px">
           <span style="color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:72%">${nm}</span>
           <span style="font-family:'DM Mono',monospace;color:${pct>=50?b.color:'var(--text3)'}">${pct.toFixed(0)}%</span>
@@ -1688,9 +1697,9 @@ function renderNielsenFocus(mo){
           <div style="height:100%;width:${Math.max(pct,1.5)}%;background:${b.color};opacity:${pct>=50?.9:.5}"></div>
         </div></div>`;
     }).join('');
-    const more=vs.length>6?`<div style="font-size:9px;color:var(--text3);margin-top:4px">…另 ${vs.length-6} 款</div>`:'';
-    return `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:11px 13px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    const more=vs.length>5?`<div style="font-size:9px;color:var(--text3);margin-top:3px">…另 ${vs.length-5} 款</div>`:'';
+    return `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
         <span style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:${b.color}">${b.label}</span>
         <span style="font-family:'DM Mono',monospace;font-size:9px;color:${nPl<10?'#fbbf24':'var(--text3)'}">${nPl} 版位</span>
       </div>${rows}${more}</div>`;
@@ -1736,17 +1745,17 @@ function renderArenaMap(mo){
           border:1px solid ${strong?b.color:mid?b.color+'55':'var(--border)'};
           border-radius:4px;padding:2px 6px">${pct>=1?pct.toFixed(0):'<1'}%</span></td>`;
     }).join('');
-    return `<tr><td style="padding:9px 12px;border-right:1px solid var(--border)">
-      <div style="font-size:12px;color:var(--text)">${a.label}</div>
-      <div style="font-size:9.5px;color:var(--text3)">${a.desc}</div></td>${tds}</tr>`;
+    return `<tr><td style="border-right:1px solid var(--border)">
+      <span style="font-size:12px;color:var(--text)">${a.label}</span>
+      <span style="font-size:9.5px;color:var(--text3);margin-left:9px">${a.desc}</span></td>${tds}</tr>`;
   }).join('');
   const restTds=ESOV_BRANDS.map(b=>{
     const p=restPct(b);
     return `<td style="padding:9px 10px;text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)">${p===null?'—':p<0.05?'0%':p>=1?p.toFixed(0)+'%':'<1%'}</td>`;
   }).join('');
-  const restRow=`<tr style="background:rgba(255,255,255,.02)"><td style="padding:9px 12px;border-right:1px solid var(--border)">
-    <div style="font-size:12px;color:var(--text3)">其他／未歸類</div>
-    <div style="font-size:9.5px;color:var(--text3)">入口首頁、生活社群，及無法拆分的彙總版位</div></td>${restTds}</tr>`;
+  const restRow=`<tr style="background:rgba(255,255,255,.02)"><td style="border-right:1px solid var(--border)">
+    <span style="font-size:12px;color:var(--text3)">其他／未歸類</span>
+    <span style="font-size:9.5px;color:var(--text3);margin-left:9px">入口首頁、生活社群，及無法拆分的彙總版位</span></td>${restTds}</tr>`;
   el.innerHTML=`<table style="width:100%;border-collapse:collapse">
     <thead><tr style="background:var(--surface2)">
       <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">車主決策場域</th>${head}
@@ -1825,7 +1834,7 @@ function renderVsReg(moKey){
     if(!hi&&up) return ['低投放 × 成長','#fbbf24'];
     return ['低投放 × 下跌','var(--text3)'];
   };
-  const td='padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px';
+  const td='border-bottom:1px solid var(--border);font-size:12px;line-height:1.3';
   const th='padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-family:\'DM Mono\',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em';
   el.innerHTML=`<table style="width:100%;border-collapse:collapse">
     <thead><tr style="background:var(--surface2)">
@@ -1843,7 +1852,7 @@ function renderVsReg(moKey){
         <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:${r.sp>=VSREG_HI?'var(--text)':'var(--text3)'}">${r.sp>0?(r.sp/10).toFixed(1)+' 萬':'未監測到'}</td>
         <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:var(--text)">${r.reg.toLocaleString()} 台</td>
         <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:${r.mom==null?'var(--text3)':r.mom>=0?'#34d399':'#f87171'}">${r.mom==null?'—':(r.mom>=0?'+':'−')+Math.abs(r.mom).toFixed(1)+'%'}</td>
-        <td style="${td};text-align:center"><span style="font-family:'DM Mono',monospace;font-size:10px;color:${col};border:1px solid ${col}55;border-radius:4px;padding:2px 8px">${lab}</span></td>
+        <td style="${td};text-align:center"><span style="font-family:'DM Mono',monospace;font-size:10px;color:${col};border:1px solid ${col}55;border-radius:3px;padding:1px 7px">${lab}</span></td>
       </tr>`;}).join('')}</tbody></table>`;
 }
 
