@@ -330,10 +330,6 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     <!-- 月份頁籤由 NIELSEN_MONTHLY 動態產生（見 index.html 中 ALL_MONTHS 的說明） -->
     <div class="tab-group" id="nielsenPeriodGroup"></div>
   </div>
-  <!-- 口徑提醒壓成一行：完整說明與各品牌涵蓋度移到參考數據區 -->
-  <div style="border-left:3px solid #fb923c;background:rgba(251,146,60,.06);border-radius:5px;padding:6px 12px;margin-bottom:10px;font-size:11px;color:#8896b0;line-height:1.55">
-    <b style="color:#fb923c;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">口徑</b>　AdIntel 只看得到<b style="color:#b0b8cc">監測站台上的 Display／Video 版面</b>，不含 LINE、搜尋廣告、Google 聯播網、8891／U-CAR、車媒業配與 KOL。<b style="color:#fbbf24">金額不可當預算讀，請看版位與車款。</b><span style="color:var(--text3)">　完整說明與各品牌監測涵蓋度見下方「參考數據」。</span>
-  </div>
   <!-- 三個主區塊：把重心從「花多少錢」轉到 AdIntel 真正可靠的維度 —— 推什麼車、在哪裡有版面、賣得如何 -->
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
@@ -480,6 +476,10 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   </div>
     </div>
   </details>
+  <!-- 口徑提醒置於頁尾：完整說明與各品牌涵蓋度在上方「參考數據」摺疊區內 -->
+  <div style="border-left:3px solid #fb923c;background:rgba(251,146,60,.06);border-radius:5px;padding:6px 12px;margin-top:4px;font-size:11px;color:#8896b0;line-height:1.55">
+    <b style="color:#fb923c;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">口徑</b>　AdIntel 只看得到<b style="color:#b0b8cc">監測站台上的 Display／Video 版面</b>，不含 LINE、搜尋廣告、Google 聯播網、8891／U-CAR、車媒業配與 KOL。<b style="color:#fbbf24">金額不可當預算讀，請看版位與車款。</b><span style="color:var(--text3)">　完整說明與各品牌監測涵蓋度見上方「參考數據」。</span>
+  </div>
 </div>
 
 <!-- PAGE: 品牌行動 × 銷量 -->
@@ -569,19 +569,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202v"></script>
-<script src="data/registrations.js?v=20261202v"></script>
-<script src="data/intel.js?v=20261202v"></script>
-<script src="data/promos.js?v=20261202v"></script>
-<script src="data/nielsen.js?v=20261202v"></script>
-<script src="data/strategy.js?v=20261202v"></script>
-<script src="data/q1_report.js?v=20261202v"></script>
-<script src="data/comp.js?v=20261202v"></script>
-<script src="data/kol.js?v=20261202v"></script>
-<script src="data/opview.js?v=20261202v"></script>
-<script src="data/launch.js?v=20261202v"></script>
-<script src="data/actions.js?v=20261202v"></script>
-<script src="data/models.js?v=20261202v"></script>
+<script src="data/creatives.js?v=20261202w"></script>
+<script src="data/registrations.js?v=20261202w"></script>
+<script src="data/intel.js?v=20261202w"></script>
+<script src="data/promos.js?v=20261202w"></script>
+<script src="data/nielsen.js?v=20261202w"></script>
+<script src="data/strategy.js?v=20261202w"></script>
+<script src="data/q1_report.js?v=20261202w"></script>
+<script src="data/comp.js?v=20261202w"></script>
+<script src="data/kol.js?v=20261202w"></script>
+<script src="data/opview.js?v=20261202w"></script>
+<script src="data/launch.js?v=20261202w"></script>
+<script src="data/actions.js?v=20261202w"></script>
+<script src="data/models.js?v=20261202w"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
