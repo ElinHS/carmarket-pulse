@@ -45,6 +45,35 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 .ar-bar i{display:flex;align-items:center;justify-content:center;min-width:2px;transition:none}
 .ar-bar em{font-family:'DM Mono',monospace;font-size:10px;font-style:normal;color:#0d1117;font-weight:600}
 #page-nielsen .vs-short{display:none}
+
+/* ── 寬表格的手機可讀性 ───────────────────────────────────
+   五張寬表在 390px 下是容器寬的 1.4–4.1 倍，雖然都在 overflow-x:auto 裡
+   不會破版，但捲到右邊就不知道在看哪一列。把第一欄（列標籤）固定住。
+   固定格給不透明底色＋右側陰影，讀起來就像凍結窗格；有底色的列
+   （NISSAN 高亮）在該格會少掉底色，是這個作法可接受的取捨。 */
+@media(max-width:900px){
+  #compOverviewTable th:first-child, #compOverviewTable td:first-child,
+  #promoTableWrap table th:first-child, #promoTableWrap table td:first-child,
+  #page-sales table th:first-child, #page-sales table td:first-child,
+  #launchBody table th:first-child, #launchBody table td:first-child{
+    position:sticky;left:0;z-index:3;background:var(--surface);
+    box-shadow:6px 0 10px -6px rgba(0,0,0,.8)}
+  /* compTable 第一欄是排名，固定它沒意義：隱藏後改固定「品牌／車款」 */
+  #compTable th:first-child, #compTable td:first-child{display:none}
+  #compTable th:nth-child(2), #compTable td:nth-child(2){
+    position:sticky;left:0;z-index:3;background:var(--surface);
+    box-shadow:6px 0 10px -6px rgba(0,0,0,.8)}
+  /* KPI 卡在窄螢幕欄數過多會切字（compKpiStrip 4 欄只剩 77px、
+     nielsenKpiRow 6 欄只剩 42px），改為較少欄數 */
+  #compKpiStrip{grid-template-columns:1fr 1fr !important}
+  #nielsenKpiRow{grid-template-columns:repeat(3,1fr) !important}
+  #yoyGrid{grid-template-columns:1fr 1fr !important}
+  /* 可左右捲動的提示：很多人不會發現表格能捲 */
+  .scroll-hint{position:relative}
+  .scroll-hint::before{content:'← 可左右捲動 →';display:block;
+    font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);
+    text-align:right;padding:0 2px 4px;letter-spacing:.04em}
+}
 @media(max-width:700px){
   .ar-top{flex-wrap:wrap;gap:6px}
   .ar-dec{margin-left:0}
