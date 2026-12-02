@@ -315,8 +315,22 @@ ${Object.values(COMP).map(b => `| ${b.label} | ${(b.models || []).filter(m => m.
    仍須注意監測範圍只涵蓋六品牌，且為 Nielsen 估算值，不等於品牌實際媒體總投資。
 
 6. **Nielsen 捕捉到的金額 ≠ 品牌實際投放，NISSAN 尤其嚴重。**
-   Nielsen AdIntel 數位只監測特定站台上的 Display／Video 素材，**不涵蓋**
-   Meta 動態消息／IG、LINE、搜尋廣告（SEM／PMax）、程式化長尾站台、車媒業配與 KOL。
+   Nielsen AdIntel 數位只監測特定站台上的 **Display／Video 素材**，盲區分兩類
+   （以 2026/10–11 兩個月、7 家企業主、5 億 272 萬元、132 個版位的原始檔反推）：
+
+   - **格式上不涵蓋**：搜尋廣告（SEM／PMax）、車媒業配與原生內容、KOL 合作、
+     官方帳號推播與 EDM——這些不是 Display／Video 素材，不會出現在報表裡。
+   - **有版位但量體不具代表性**：Meta 有 facebook-HP／instagram-HP 兩個版位，
+     但兩個月全車業合計僅 **91.4 萬（佔 0.18%）**，抓不到動態消息／Reels／限時動態；
+     YouTube 258.5 萬（0.51%）僅 trueview 類；Dcard 10 萬。
+     **不可用這些數字推估品牌的社群預算。**
+   - **完全未出現**：LINE（LINE Today／導購／LINE TV）、TikTok、Threads、
+     Google 聯播網（GDN，YouTube 以外的 placement 全無）、8891／U-CAR／SUM
+     等車輛交易平台、串流影音、Podcast、電商站內廣告。
+   - **車媒幾乎是空的**：除 Yahoo 奇摩汽車機車（Yahoo 自家版位）外，
+     AdIntel 抓到的汽車垂直站合計不到 13 萬（Auto Online、Goo 車訊網、
+     汽車日報、癮車報、UDN 發燒車訊、自由時報汽車頻道）。
+
    已確認案例：2026/11 NISSAN 實際數位投放約 300 萬元，AdIntel 只捕捉到 1.1 萬元（0.4%）。
    另 NISSAN 的監測值自 2026/04 起出現斷層（1–3 月各有 13–15 個版位、721–1,494 萬，
    4 月起只剩 2–4 個版位），研判為買法轉向不可見通路，**NISSAN 的 SOV 與跨月趨勢不可直接引用**。
