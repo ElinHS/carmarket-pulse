@@ -316,7 +316,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     </div>
     <div id="nielsenArenaMap" style="overflow-x:auto"></div>
     <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.7">
-      ⓘ 各欄加總為 100%。<b style="color:var(--text2)">2026/01–09 的版位名是彙總過的</b>（例如「Yahoo奇摩」混了汽車機車、新聞、首頁與運動，無法拆分），這些與「其他 N 個版位」的彙總列一併落在「其他／未歸類」，因此該期間各場域會系統性低估——<b style="color:var(--text2)">跨月比較請以 2026/10 之後為準</b>。<br>
+      ⓘ 各欄加總為 100%。1–11 月已於 2026/12 用逐日原始檔整批重建，<b style="color:var(--text2)">十一個月的版位名口徑一致，可直接跨月比較</b>。「其他／未歸類」為 Yahoo 運動／股市／首頁、痞客邦等泛眾觸及版位，以及各品牌第 11 名之後的長尾彙總——它們不是車主決策場域，不是漏抓。<br>
       ⚠ <b style="color:#fbbf24">LINE、TikTok、Threads、Google 聯播網（YouTube 以外）、8891／U-CAR／SUM 完全不在 AdIntel 監測範圍</b>，此表的「無版面」只代表「在可監測場域沒有版面」。
     </div>
   </div>
@@ -342,7 +342,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
     <div class="chart-card">
-      <div class="card-header"><span class="card-title">監測版面份額 — 月趨勢<span class="info-tip" data-tip="＝該品牌被 Nielsen AdIntel 監測到的 Display／Video 花費 ÷ 六品牌合計。這不是 SOV（Share of Voice）：分子分母都只涵蓋監測得到的版位，各品牌的涵蓋率差異極大（2026/11 TOYOTA 77 個版位、NISSAN 僅 3 個）。NISSAN 自 2026/04 起監測涵蓋斷層，該段以虛線表示，不可用於跨月或跨品牌比較。">ⓘ</span></span><span class="card-tag" id="nielsenSovTag">監測份額%</span></div>
+      <div class="card-header"><span class="card-title">監測版面份額 — 月趨勢<span class="info-tip" data-tip="＝該品牌被 Nielsen AdIntel 監測到的 Display／Video 花費 ÷ 六品牌合計。這不是 SOV（Share of Voice）：分子分母都只涵蓋監測得到的版位，各品牌的涵蓋率差異極大（2026/11 TOYOTA 77 個版位、NISSAN 僅 3 個）。NISSAN 自 2026/04 起監測涵蓋斷層（1-3月 90-101 個版位，4月起驟降至 3-8 個），該段以虛線表示，不可用於跨月或跨品牌比較。">ⓘ</span></span><span class="card-tag" id="nielsenSovTag">監測份額%</span></div>
       <div class="chart-wrap" style="height:220px"><canvas id="nielsenSovChart"></canvas></div>
     </div>
     <div class="chart-card">
@@ -359,7 +359,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     </div>
     <div style="background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);border-left:3px solid #f87171;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:11px;color:#fca5a5;line-height:1.7">
       <b style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">⚠ 此處的份額不等於真實聲量，不可直接引用為 ESOV／聲量投資判斷</b><br>
-      分母僅含 Nielsen 可監測的 Display／Video，各品牌涵蓋率差異極大。已確認案例：2026/11 NISSAN 實際數位投放約 300 萬元，AdIntel 只捕捉到 1.1 萬元（0.4%），此圖會顯示其份額近 0%。若據此得出「NISSAN 聲量投資不足」是資料假象。NISSAN 自 2026/04 起監測涵蓋斷層，整條線不可用於跨月比較。
+      分母僅含 Nielsen 可監測的 Display／Video，各品牌涵蓋率差異極大。已確認案例：2026/11 NISSAN 實際數位投放約 300 萬元，AdIntel 只捕捉到 1.1 萬元（0.4%），此圖會顯示其份額近 0%。若據此得出「NISSAN 聲量投資不足」是資料假象。NISSAN 自 2026/04 起監測涵蓋斷層（1-3月 90-101 個版位，4月起驟降至 3-8 個），整條線不可用於跨月比較。
     </div>
     <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap" id="timelineBrandBtns"></div>
     <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:4px">監測版面份額%（非真實 SOV）</div>
@@ -488,19 +488,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202c"></script>
-<script src="data/registrations.js?v=20261202c"></script>
-<script src="data/intel.js?v=20261202c"></script>
-<script src="data/promos.js?v=20261202c"></script>
-<script src="data/nielsen.js?v=20261202c"></script>
-<script src="data/strategy.js?v=20261202c"></script>
-<script src="data/q1_report.js?v=20261202c"></script>
-<script src="data/comp.js?v=20261202c"></script>
-<script src="data/kol.js?v=20261202c"></script>
-<script src="data/opview.js?v=20261202c"></script>
-<script src="data/launch.js?v=20261202c"></script>
-<script src="data/actions.js?v=20261202c"></script>
-<script src="data/models.js?v=20261202c"></script>
+<script src="data/creatives.js?v=20261202d"></script>
+<script src="data/registrations.js?v=20261202d"></script>
+<script src="data/intel.js?v=20261202d"></script>
+<script src="data/promos.js?v=20261202d"></script>
+<script src="data/nielsen.js?v=20261202d"></script>
+<script src="data/strategy.js?v=20261202d"></script>
+<script src="data/q1_report.js?v=20261202d"></script>
+<script src="data/comp.js?v=20261202d"></script>
+<script src="data/kol.js?v=20261202d"></script>
+<script src="data/opview.js?v=20261202d"></script>
+<script src="data/launch.js?v=20261202d"></script>
+<script src="data/actions.js?v=20261202d"></script>
+<script src="data/models.js?v=20261202d"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
@@ -1246,8 +1246,10 @@ function placementCount(d){
     return n + (m ? parseInt(m[1],10) : 1);
   },0);
 }
-// NISSAN 的監測值自 2026/04 起出現斷層（1-3月 13-15 個版位、721-1,494 萬，
-// 4月起僅剩 2-4 個版位），研判為買法轉向 AdIntel 不可見的通路。
+// NISSAN 的監測值自 2026/04 起出現斷層。以 2026/12 取得的 1-11月原始檔重建後確認：
+// 1-3月各有 90-101 個版位、721-1,508 萬，4月起驟降至 3-8 個版位、34-357 萬，
+// 且集中在單一版位（4-5月 YouTube 97-99%、9-10月 中時電子報 94-98%）。
+// 這是買法轉向 AdIntel 不可見的通路，不是投放停止——11月實投約 300 萬即為佐證。
 const COVERAGE_BREAK={nissan:{from:'apr',note:'2026/04 起監測涵蓋斷層'}};
 
 // 六品牌固定順序與品牌色（監測份額趨勢 / ESOV / 整合時間軸共用，順序固定不因篩選改變）
