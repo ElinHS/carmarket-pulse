@@ -30,8 +30,24 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 #page-nielsen #nielsenFocusGrid{align-items:start}
 #page-nielsen #nielsenVsReg td{padding:5px 12px}
 #page-nielsen #nielsenVsReg th{padding:6px 12px}
-#page-nielsen #nielsenArenaMap td{padding:6px 10px}
-#page-nielsen #nielsenArenaMap th{padding:6px 10px}
+/* 比價場域版面地圖：色塊深淺代表比重，品牌色只作欄位識別 */
+table.am{width:100%;border-collapse:collapse}
+table.am .am-h{padding:7px 10px;text-align:center;border-bottom:1px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.06em;vertical-align:bottom}
+table.am .am-sub{font-size:9px;font-weight:400;letter-spacing:0;margin-top:2px}
+table.am th.am-l{text-align:left;color:var(--text3)}
+table.am .am-l{padding:6px 12px 6px 2px;white-space:nowrap}
+table.am .am-ln{font-size:12px;color:var(--text)}
+table.am .am-ld{font-size:9px;color:var(--text3);margin-left:9px}
+table.am .am-c{padding:4px 6px;text-align:center}
+table.am .am-v{display:inline-block;min-width:54px;padding:3px 8px;border-radius:4px;
+  font-family:'DM Mono',monospace;font-size:11px;line-height:1.35}
+table.am .am-na{color:#3d4452;font-size:12px}
+table.am tr.am-g td{padding:9px 2px 3px}
+table.am .am-gl{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.1em}
+table.am .am-gn{font-size:9.5px;color:var(--text3);margin-left:10px}
+table.am tr.am-rest td{border-top:1px solid var(--border);padding-top:7px}
+table.am tbody tr:not(.am-g):hover .am-l .am-ln{color:var(--accent)}
 .chart-card.full{width:100%}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
 .card-title{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--text2)}
@@ -537,19 +553,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202m"></script>
-<script src="data/registrations.js?v=20261202m"></script>
-<script src="data/intel.js?v=20261202m"></script>
-<script src="data/promos.js?v=20261202m"></script>
-<script src="data/nielsen.js?v=20261202m"></script>
-<script src="data/strategy.js?v=20261202m"></script>
-<script src="data/q1_report.js?v=20261202m"></script>
-<script src="data/comp.js?v=20261202m"></script>
-<script src="data/kol.js?v=20261202m"></script>
-<script src="data/opview.js?v=20261202m"></script>
-<script src="data/launch.js?v=20261202m"></script>
-<script src="data/actions.js?v=20261202m"></script>
-<script src="data/models.js?v=20261202m"></script>
+<script src="data/creatives.js?v=20261202p"></script>
+<script src="data/registrations.js?v=20261202p"></script>
+<script src="data/intel.js?v=20261202p"></script>
+<script src="data/promos.js?v=20261202p"></script>
+<script src="data/nielsen.js?v=20261202p"></script>
+<script src="data/strategy.js?v=20261202p"></script>
+<script src="data/q1_report.js?v=20261202p"></script>
+<script src="data/comp.js?v=20261202p"></script>
+<script src="data/kol.js?v=20261202p"></script>
+<script src="data/opview.js?v=20261202p"></script>
+<script src="data/launch.js?v=20261202p"></script>
+<script src="data/actions.js?v=20261202p"></script>
+<script src="data/models.js?v=20261202p"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
@@ -1658,13 +1674,18 @@ function buildBrandTimeline(){
 // 車主決策場域分組：依 Publisher 名稱歸類。
 // 同時相容兩種命名——1-9 月為彙總名（Mobile01、Yahoo奇摩），10 月起為
 // 原始版位名（Mobile01-HP、Yahoo奇摩-汽車機車），故一律用 includes 比對。
+// 分兩組是這張表最重要的結構：前三個是車主「比價時會去的地方」，
+// 後兩個只是泛眾觸及。NISSAN 在三個決策場域全數掛零、81% 在社群影音，
+// 分組之後一眼就看得出來。
 const ARENAS=[
-  {id:'mobile01', label:'Mobile01',     desc:'車主討論與比價主場',  match:n=>n.includes('Mobile01')},
-  {id:'autoport', label:'Yahoo 汽車',    desc:'入口站汽車頻道',      match:n=>n.includes('Yahoo奇摩-汽車機車')||n.includes('Yahoo-autos')},
-  {id:'automedia',label:'汽車垂直媒體',   desc:'車訊／車報／試車媒體', match:n=>/汽車日報|Goo車訊|Auto Online|癮車報|發燒車訊|汽車頻道|買車/.test(n)},
-  {id:'news',     label:'新聞入口',       desc:'中時／UDN／自由／ETtoday 等', match:n=>/中時電子報|UDN|自由時報|ETtoday|東森|三立|TVBS|中央社|新頭殼|Yahoo奇摩新聞|PChome|今日傳媒|鏡周刊|CTWANT|蘋果/.test(n)&&!/汽車頻道|發燒車訊|買車/.test(n)},
-  {id:'social',   label:'社群／影音',     desc:'僅網頁版版位，非完整投放', match:n=>/facebook|instagram|YouTube|Dcard|Meta|Dailymotion|WeTV/i.test(n)},
+  {id:'mobile01', g:'decide', label:'Mobile01',     desc:'車主討論與比價主場',  match:n=>n.includes('Mobile01')},
+  {id:'autoport', g:'decide', label:'Yahoo 汽車',    desc:'入口站汽車頻道',      match:n=>n.includes('Yahoo奇摩-汽車機車')||n.includes('Yahoo-autos')},
+  {id:'automedia',g:'decide', label:'汽車垂直媒體',   desc:'車訊／車報／試車媒體', match:n=>/汽車日報|Goo車訊|Auto Online|癮車報|發燒車訊|汽車頻道|買車/.test(n)},
+  {id:'news',     g:'reach',  label:'新聞入口',       desc:'中時／UDN／自由／ETtoday 等', match:n=>/中時電子報|UDN|自由時報|ETtoday|東森|三立|TVBS|中央社|新頭殼|Yahoo奇摩新聞|PChome|今日傳媒|鏡周刊|CTWANT|蘋果/.test(n)&&!/汽車頻道|發燒車訊|買車/.test(n)},
+  {id:'social',   g:'reach',  label:'社群／影音',     desc:'僅網頁版版位，非完整投放', match:n=>/facebook|instagram|YouTube|Dcard|Meta|Dailymotion|WeTV/i.test(n)},
 ];
+const ARENA_GROUPS={decide:{label:'車主決策場域',note:'買車前會去比價的地方'},
+                    reach:{label:'泛眾觸及',note:'看得到，但不是比價場域'}};
 
 function renderNielsenFocus(mo){
   const el=document.getElementById('nielsenFocusGrid'); if(!el) return;
@@ -1700,60 +1721,51 @@ function renderNielsenFocus(mo){
   }).join('');
 }
 
-function renderArenaMap(mo){
+function renderArenaMap(moKey){
   const el=document.getElementById('nielsenArenaMap'); if(!el) return;
-  const m=NIELSEN_MONTHLY[mo]; if(!m) return;
-  const cell=(b,a)=>{
-    const d=m[b.key]; if(!d||!d.channels||!d.totalSp) return {pct:null,unknown:false};
-    let sp=0, unknown=false;
-    d.channels.forEach(c=>{
-      if(/其他\s*\d+\s*個版位/.test(c.name)){ unknown=true; return; }
-      if(a.match(c.name)) sp+=c.sp;
-    });
-    return {pct:sp/d.totalSp*100, unknown};
+  const m=NIELSEN_MONTHLY[moKey]; if(!m) return;
+  // 直欄正規化：每格是「該場域佔該品牌當月監測投放的比重」，所以欄內加總 100%，
+  // 橫向比較要同時看表頭的版位數才有意義（TOYOTA 的 86% 與 MAZDA 的 0% 量級差很多）。
+  const share=(b,match)=>{
+    const d=m[b.key]; if(!d||!d.channels||!d.totalSp) return null;
+    let sp=0;
+    d.channels.forEach(c=>{ if(!/其他\s*\d+\s*個版位/.test(c.name)&&match(c.name)) sp+=c.sp; });
+    return sp/d.totalSp*100;
   };
-  // 其餘／未歸類：1-9 月的版位名是彙總過的（如「Yahoo奇摩」混了汽車機車、新聞、
-  // 首頁與運動，無法拆分），加上「其他 N 個版位」的彙總列，這些都進不了上面五個
-  // 場域。不補這一列，各欄加總不到 100%，讀者會誤以為剩下的錢沒花。
-  const restPct=b=>{
+  const rest=b=>{
     const d=m[b.key]; if(!d||!d.channels||!d.totalSp) return null;
     let used=0;
-    d.channels.forEach(c=>{
-      if(/其他\s*\d+\s*個版位/.test(c.name)) return;
-      if(ARENAS.some(a=>a.match(c.name))) used+=c.sp;
-    });
+    d.channels.forEach(c=>{ if(/其他\s*\d+\s*個版位/.test(c.name)) return;
+      if(ARENAS.some(a=>a.match(c.name))) used+=c.sp; });
     return Math.max(0,(d.totalSp-used)/d.totalSp*100);
   };
-  const head=ESOV_BRANDS.map(b=>
-    `<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:${b.color};letter-spacing:.06em">${b.label}</th>`).join('');
-  const body=ARENAS.map(a=>{
-    const tds=ESOV_BRANDS.map(b=>{
-      const {pct,unknown}=cell(b,a);
-      if(pct===null) return `<td style="padding:9px 10px;text-align:center;color:var(--text3);font-size:11px">—</td>`;
-      if(pct<0.05) return `<td style="padding:9px 10px;text-align:center;color:#6b7893;font-size:11px" title="在此場域無監測到版面${unknown?'（該品牌有「其他版位」彙總列，小額可能未計入）':''}">無版面</td>`;
-      const strong=pct>=30, mid=pct>=5;
-      return `<td style="padding:9px 10px;text-align:center">
-        <span style="display:inline-block;min-width:52px;font-family:'DM Mono',monospace;font-size:11px;font-weight:${strong?600:400};
-          color:${strong?'#0d1117':mid?'var(--text)':'var(--text2)'};
-          background:${strong?b.color:mid?b.color+'2e':'transparent'};
-          border:1px solid ${strong?b.color:mid?b.color+'55':'var(--border)'};
-          border-radius:4px;padding:2px 6px">${pct>=1?pct.toFixed(0):'<1'}%</span></td>`;
-    }).join('');
-    return `<tr><td style="border-right:1px solid var(--border)">
-      <span style="font-size:12px;color:var(--text)">${a.label}</span>
-      <span style="font-size:9.5px;color:var(--text3);margin-left:9px">${a.desc}</span></td>${tds}</tr>`;
-  }).join('');
-  const restTds=ESOV_BRANDS.map(b=>{
-    const p=restPct(b);
-    return `<td style="padding:9px 10px;text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)">${p===null?'—':p<0.05?'0%':p>=1?p.toFixed(0)+'%':'<1%'}</td>`;
-  }).join('');
-  const restRow=`<tr style="background:rgba(255,255,255,.02)"><td style="border-right:1px solid var(--border)">
-    <span style="font-size:12px;color:var(--text3)">其他／未歸類</span>
-    <span style="font-size:9.5px;color:var(--text3);margin-left:9px">入口首頁、生活社群，及無法拆分的彙總版位</span></td>${restTds}</tr>`;
-  el.innerHTML=`<table style="width:100%;border-collapse:collapse">
-    <thead><tr style="background:var(--surface2)">
-      <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">車主決策場域</th>${head}
-    </tr></thead><tbody>${body}${restRow}</tbody></table>`;
+  // 色塊深淺代表比重，品牌色只作為欄位識別；深底配深字、淺底配品牌色
+  const cell=(pct,color,dim)=>{
+    if(pct===null) return `<td class="am-c"><span class="am-na">—</span></td>`;
+    if(pct<0.05)   return `<td class="am-c"><span class="am-na" title="在此場域無監測到版面">·</span></td>`;
+    const txt = pct>=1 ? pct.toFixed(0)+'%' : '<1%';
+    const strong = pct>=45, mid = pct>=10;
+    const bg = strong?color : mid?color+'38' : color+'14';
+    const fg = strong?'#0d1117' : mid?'var(--text)' : 'var(--text2)';
+    const fw = strong?600:400;
+    return `<td class="am-c"${dim?' style="opacity:.75"':''}><span class="am-v" style="background:${bg};color:${fg};font-weight:${fw}">${txt}</span></td>`;
+  };
+  const head=ESOV_BRANDS.map(b=>{
+    const n=placementCount(m[b.key]);
+    return `<th class="am-h"><div style="color:${b.color}">${b.label}</div>
+      <div class="am-sub" style="color:${n&&n<10?'#fbbf24':'var(--text3)'}">${n?n+' 版位':'—'}</div></th>`;}).join('');
+  let body='';
+  ['decide','reach'].forEach(g=>{
+    const G=ARENA_GROUPS[g];
+    body+=`<tr class="am-g"><td colspan="7"><span class="am-gl">${G.label}</span><span class="am-gn">${G.note}</span></td></tr>`;
+    ARENAS.filter(a=>a.g===g).forEach(a=>{
+      body+=`<tr><td class="am-l"><span class="am-ln">${a.label}</span><span class="am-ld">${a.desc}</span></td>`
+        + ESOV_BRANDS.map(b=>cell(share(b,a.match),b.color,false)).join('') + `</tr>`;
+    });
+  });
+  body+=`<tr class="am-rest"><td class="am-l"><span class="am-ln" style="color:var(--text3)">其他／未歸類</span><span class="am-ld">入口首頁、生活社群，及無法拆分的彙總版位</span></td>`
+    + ESOV_BRANDS.map(b=>cell(rest(b),b.color,true)).join('') + `</tr>`;
+  el.innerHTML=`<table class="am"><thead><tr><th class="am-h am-l">版面分布</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
 
 // ── ① 監測版位數月趨勢 ─────────────────────────────────────
