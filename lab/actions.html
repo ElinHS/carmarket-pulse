@@ -28,24 +28,40 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 #page-nielsen #nielsenFocusGrid{align-items:start}
 #page-nielsen #nielsenVsReg td{padding:5px 12px}
 #page-nielsen #nielsenVsReg th{padding:6px 12px}
-/* 比價場域版面地圖：色塊深淺代表比重，品牌色只作欄位識別 */
-table.am{width:100%;border-collapse:collapse}
-table.am .am-h{padding:7px 10px;text-align:center;border-bottom:1px solid var(--border);
-  font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.06em;vertical-align:bottom}
-table.am .am-sub{font-size:9px;font-weight:400;letter-spacing:0;margin-top:2px}
-table.am th.am-l{text-align:left;color:var(--text3)}
-table.am .am-l{padding:6px 12px 6px 2px;white-space:nowrap}
-table.am .am-ln{font-size:12px;color:var(--text)}
-table.am .am-ld{font-size:9px;color:var(--text3);margin-left:9px}
-table.am .am-c{padding:4px 6px;text-align:center}
-table.am .am-v{display:inline-block;min-width:54px;padding:3px 8px;border-radius:4px;
-  font-family:'DM Mono',monospace;font-size:11px;line-height:1.35}
-table.am .am-na{color:#3d4452;font-size:12px}
-table.am tr.am-g td{padding:9px 2px 3px}
-table.am .am-gl{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.1em}
-table.am .am-gn{font-size:9.5px;color:var(--text3);margin-left:10px}
-table.am tr.am-rest td{border-top:1px solid var(--border);padding-top:7px}
-table.am tbody tr:not(.am-g):hover .am-l .am-ln{color:var(--accent)}
+/* 比價場域版面地圖：一品牌一條堆疊長條。顏色代表場域（決策場域彩色、泛眾觸及灰階），
+   因此「長條幾乎全灰」＝ 該品牌不在車主比價的地方。表格在手機上不可讀，故改用此法。 */
+.ar-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px;font-size:10px;color:var(--text3)}
+.ar-lg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 11px}
+.ar-lg>b{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--text2);letter-spacing:.08em}
+.ar-li{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ar-li i{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.ar-wrap{display:flex;flex-direction:column;gap:11px}
+.ar-top{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+.ar-b{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:600}
+.ar-pl{font-family:'DM Mono',monospace;font-size:9.5px}
+.ar-dec{margin-left:auto;font-family:'DM Mono',monospace;font-size:10.5px}
+.ar-na{font-size:10.5px;color:var(--text3)}
+.ar-bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:#1a1e28}
+.ar-bar i{display:flex;align-items:center;justify-content:center;min-width:2px;transition:none}
+.ar-bar em{font-family:'DM Mono',monospace;font-size:10px;font-style:normal;color:#0d1117;font-weight:600}
+#page-nielsen .vs-short{display:none}
+@media(max-width:700px){
+  .ar-top{flex-wrap:wrap;gap:6px}
+  .ar-dec{margin-left:0}
+  .ar-bar{height:26px}
+  /* ⓘ 提示泡泡是 position:absolute 的固定 280px，在窄螢幕會伸出卡片外；
+     手機沒有 hover 本來就觸發不了，同樣內容在「ⓘ 口徑與讀法」可點開。 */
+  .info-tip::after{display:none}
+  .info-tip{opacity:.45}
+  /* ① 六欄網格在 390px 下會撐到 694px，改兩欄 */
+  #page-nielsen #nielsenFocusGrid{grid-template-columns:1fr 1fr !important}
+  /* ③ 隱藏「戰場」欄，其餘欄位才放得下 */
+  #page-nielsen .vs-bg{display:none}
+  #page-nielsen #nielsenVsReg td,#page-nielsen #nielsenVsReg th{padding:5px 7px}
+  /* 關係標籤在窄螢幕會被擠成三行，改用縮寫（顏色已帶同樣資訊） */
+  #page-nielsen .vs-full{display:none}
+  #page-nielsen .vs-short{display:inline}
+}
 .chart-card.full{width:100%}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
 .card-title{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--text2)}

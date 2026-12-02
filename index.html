@@ -30,24 +30,40 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 #page-nielsen #nielsenFocusGrid{align-items:start}
 #page-nielsen #nielsenVsReg td{padding:5px 12px}
 #page-nielsen #nielsenVsReg th{padding:6px 12px}
-/* 比價場域版面地圖：色塊深淺代表比重，品牌色只作欄位識別 */
-table.am{width:100%;border-collapse:collapse}
-table.am .am-h{padding:7px 10px;text-align:center;border-bottom:1px solid var(--border);
-  font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.06em;vertical-align:bottom}
-table.am .am-sub{font-size:9px;font-weight:400;letter-spacing:0;margin-top:2px}
-table.am th.am-l{text-align:left;color:var(--text3)}
-table.am .am-l{padding:6px 12px 6px 2px;white-space:nowrap}
-table.am .am-ln{font-size:12px;color:var(--text)}
-table.am .am-ld{font-size:9px;color:var(--text3);margin-left:9px}
-table.am .am-c{padding:4px 6px;text-align:center}
-table.am .am-v{display:inline-block;min-width:54px;padding:3px 8px;border-radius:4px;
-  font-family:'DM Mono',monospace;font-size:11px;line-height:1.35}
-table.am .am-na{color:#3d4452;font-size:12px}
-table.am tr.am-g td{padding:9px 2px 3px}
-table.am .am-gl{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.1em}
-table.am .am-gn{font-size:9.5px;color:var(--text3);margin-left:10px}
-table.am tr.am-rest td{border-top:1px solid var(--border);padding-top:7px}
-table.am tbody tr:not(.am-g):hover .am-l .am-ln{color:var(--accent)}
+/* 比價場域版面地圖：一品牌一條堆疊長條。顏色代表場域（決策場域彩色、泛眾觸及灰階），
+   因此「長條幾乎全灰」＝ 該品牌不在車主比價的地方。表格在手機上不可讀，故改用此法。 */
+.ar-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px;font-size:10px;color:var(--text3)}
+.ar-lg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 11px}
+.ar-lg>b{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--text2);letter-spacing:.08em}
+.ar-li{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ar-li i{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.ar-wrap{display:flex;flex-direction:column;gap:11px}
+.ar-top{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+.ar-b{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:600}
+.ar-pl{font-family:'DM Mono',monospace;font-size:9.5px}
+.ar-dec{margin-left:auto;font-family:'DM Mono',monospace;font-size:10.5px}
+.ar-na{font-size:10.5px;color:var(--text3)}
+.ar-bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:#1a1e28}
+.ar-bar i{display:flex;align-items:center;justify-content:center;min-width:2px;transition:none}
+.ar-bar em{font-family:'DM Mono',monospace;font-size:10px;font-style:normal;color:#0d1117;font-weight:600}
+#page-nielsen .vs-short{display:none}
+@media(max-width:700px){
+  .ar-top{flex-wrap:wrap;gap:6px}
+  .ar-dec{margin-left:0}
+  .ar-bar{height:26px}
+  /* ⓘ 提示泡泡是 position:absolute 的固定 280px，在窄螢幕會伸出卡片外；
+     手機沒有 hover 本來就觸發不了，同樣內容在「ⓘ 口徑與讀法」可點開。 */
+  .info-tip::after{display:none}
+  .info-tip{opacity:.45}
+  /* ① 六欄網格在 390px 下會撐到 694px，改兩欄 */
+  #page-nielsen #nielsenFocusGrid{grid-template-columns:1fr 1fr !important}
+  /* ③ 隱藏「戰場」欄，其餘欄位才放得下 */
+  #page-nielsen .vs-bg{display:none}
+  #page-nielsen #nielsenVsReg td,#page-nielsen #nielsenVsReg th{padding:5px 7px}
+  /* 關係標籤在窄螢幕會被擠成三行，改用縮寫（顏色已帶同樣資訊） */
+  #page-nielsen .vs-full{display:none}
+  #page-nielsen .vs-short{display:inline}
+}
 .chart-card.full{width:100%}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
 .card-title{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--text2)}
@@ -553,19 +569,19 @@ table.am tbody tr:not(.am-g):hover .am-l .am-ln{color:var(--accent)}
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202p"></script>
-<script src="data/registrations.js?v=20261202p"></script>
-<script src="data/intel.js?v=20261202p"></script>
-<script src="data/promos.js?v=20261202p"></script>
-<script src="data/nielsen.js?v=20261202p"></script>
-<script src="data/strategy.js?v=20261202p"></script>
-<script src="data/q1_report.js?v=20261202p"></script>
-<script src="data/comp.js?v=20261202p"></script>
-<script src="data/kol.js?v=20261202p"></script>
-<script src="data/opview.js?v=20261202p"></script>
-<script src="data/launch.js?v=20261202p"></script>
-<script src="data/actions.js?v=20261202p"></script>
-<script src="data/models.js?v=20261202p"></script>
+<script src="data/creatives.js?v=20261202v"></script>
+<script src="data/registrations.js?v=20261202v"></script>
+<script src="data/intel.js?v=20261202v"></script>
+<script src="data/promos.js?v=20261202v"></script>
+<script src="data/nielsen.js?v=20261202v"></script>
+<script src="data/strategy.js?v=20261202v"></script>
+<script src="data/q1_report.js?v=20261202v"></script>
+<script src="data/comp.js?v=20261202v"></script>
+<script src="data/kol.js?v=20261202v"></script>
+<script src="data/opview.js?v=20261202v"></script>
+<script src="data/launch.js?v=20261202v"></script>
+<script src="data/actions.js?v=20261202v"></script>
+<script src="data/models.js?v=20261202v"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
@@ -1724,48 +1740,50 @@ function renderNielsenFocus(mo){
 function renderArenaMap(moKey){
   const el=document.getElementById('nielsenArenaMap'); if(!el) return;
   const m=NIELSEN_MONTHLY[moKey]; if(!m) return;
-  // 直欄正規化：每格是「該場域佔該品牌當月監測投放的比重」，所以欄內加總 100%，
-  // 橫向比較要同時看表頭的版位數才有意義（TOYOTA 的 86% 與 MAZDA 的 0% 量級差很多）。
-  const share=(b,match)=>{
+  // 每個品牌的各場域比重本來就加總 100%（直欄正規化），所以堆疊長條是正確的編碼；
+  // 同時七欄表格在手機上不可讀，改成一品牌一條後任何寬度都能看。
+  // 顏色代表「場域」而非品牌：決策場域用彩色、泛眾觸及用灰階，
+  // 於是「某品牌的長條幾乎全灰」＝ 它不在車主比價的地方。
+  const C={mobile01:'#4ea8de',autoport:'#5ed3a8',automedia:'#e0b341',
+           news:'#8793a6',social:'#3c4a5c',rest:'#252b34'};
+  const seg=(b)=>{
     const d=m[b.key]; if(!d||!d.channels||!d.totalSp) return null;
-    let sp=0;
-    d.channels.forEach(c=>{ if(!/其他\s*\d+\s*個版位/.test(c.name)&&match(c.name)) sp+=c.sp; });
-    return sp/d.totalSp*100;
-  };
-  const rest=b=>{
-    const d=m[b.key]; if(!d||!d.channels||!d.totalSp) return null;
-    let used=0;
-    d.channels.forEach(c=>{ if(/其他\s*\d+\s*個版位/.test(c.name)) return;
-      if(ARENAS.some(a=>a.match(c.name))) used+=c.sp; });
-    return Math.max(0,(d.totalSp-used)/d.totalSp*100);
-  };
-  // 色塊深淺代表比重，品牌色只作為欄位識別；深底配深字、淺底配品牌色
-  const cell=(pct,color,dim)=>{
-    if(pct===null) return `<td class="am-c"><span class="am-na">—</span></td>`;
-    if(pct<0.05)   return `<td class="am-c"><span class="am-na" title="在此場域無監測到版面">·</span></td>`;
-    const txt = pct>=1 ? pct.toFixed(0)+'%' : '<1%';
-    const strong = pct>=45, mid = pct>=10;
-    const bg = strong?color : mid?color+'38' : color+'14';
-    const fg = strong?'#0d1117' : mid?'var(--text)' : 'var(--text2)';
-    const fw = strong?600:400;
-    return `<td class="am-c"${dim?' style="opacity:.75"':''}><span class="am-v" style="background:${bg};color:${fg};font-weight:${fw}">${txt}</span></td>`;
-  };
-  const head=ESOV_BRANDS.map(b=>{
-    const n=placementCount(m[b.key]);
-    return `<th class="am-h"><div style="color:${b.color}">${b.label}</div>
-      <div class="am-sub" style="color:${n&&n<10?'#fbbf24':'var(--text3)'}">${n?n+' 版位':'—'}</div></th>`;}).join('');
-  let body='';
-  ['decide','reach'].forEach(g=>{
-    const G=ARENA_GROUPS[g];
-    body+=`<tr class="am-g"><td colspan="7"><span class="am-gl">${G.label}</span><span class="am-gn">${G.note}</span></td></tr>`;
-    ARENAS.filter(a=>a.g===g).forEach(a=>{
-      body+=`<tr><td class="am-l"><span class="am-ln">${a.label}</span><span class="am-ld">${a.desc}</span></td>`
-        + ESOV_BRANDS.map(b=>cell(share(b,a.match),b.color,false)).join('') + `</tr>`;
+    const out=[]; let used=0;
+    ARENAS.forEach(a=>{
+      let sp=0;
+      d.channels.forEach(c=>{ if(!/其他\s*\d+\s*個版位/.test(c.name)&&a.match(c.name)) sp+=c.sp; });
+      used+=sp;
+      out.push({id:a.id,label:a.label,g:a.g,pct:sp/d.totalSp*100});
     });
-  });
-  body+=`<tr class="am-rest"><td class="am-l"><span class="am-ln" style="color:var(--text3)">其他／未歸類</span><span class="am-ld">入口首頁、生活社群，及無法拆分的彙總版位</span></td>`
-    + ESOV_BRANDS.map(b=>cell(rest(b),b.color,true)).join('') + `</tr>`;
-  el.innerHTML=`<table class="am"><thead><tr><th class="am-h am-l">版面分布</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
+    out.push({id:'rest',label:'其他／未歸類',g:'rest',pct:Math.max(0,(d.totalSp-used)/d.totalSp*100)});
+    return out;
+  };
+  const LEG=[...ARENAS.map(a=>({id:a.id,label:a.label,g:a.g})),{id:'rest',label:'其他／未歸類',g:'rest'}];
+  const legend=['decide','reach','rest'].map(g=>{
+    const items=LEG.filter(x=>x.g===g); if(!items.length) return '';
+    const head=g==='decide'?'車主決策場域':g==='reach'?'泛眾觸及':'';
+    return `<span class="ar-lg">${head?`<b>${head}</b>`:''}${items.map(x=>
+      `<span class="ar-li"><i style="background:${C[x.id]}"></i>${x.label}</span>`).join('')}</span>`;
+  }).join('');
+
+  const rows=ESOV_BRANDS.map(b=>{
+    const ss=seg(b), nPl=placementCount(m[b.key]);
+    if(!ss) return `<div class="ar-row"><div class="ar-top"><span class="ar-b" style="color:${b.color}">${b.label}</span>
+      <span class="ar-na">本月無監測資料</span></div></div>`;
+    const dec=ss.filter(x=>x.g==='decide').reduce((a,x)=>a+x.pct,0);
+    const bar=ss.filter(x=>x.pct>0.05).map(x=>
+      `<i style="width:${x.pct}%;background:${C[x.id]}" title="${x.label} ${x.pct>=1?x.pct.toFixed(0):'<1'}%">${
+        x.pct>=11?`<em>${x.pct.toFixed(0)}%</em>`:''}</i>`).join('');
+    return `<div class="ar-row">
+      <div class="ar-top">
+        <span class="ar-b" style="color:${b.color}">${b.label}</span>
+        <span class="ar-pl" style="color:${nPl&&nPl<10?'#fbbf24':'var(--text3)'}">${nPl?nPl+' 版位':'—'}</span>
+        <span class="ar-dec" style="color:${dec<1?'#f87171':dec>=50?'#34d399':'var(--text2)'}">決策場域 ${dec>=1?dec.toFixed(0):dec>0.05?'<1':'0'}%</span>
+      </div>
+      <div class="ar-bar">${bar}</div>
+    </div>`;
+  }).join('');
+  el.innerHTML=`<div class="ar-legend">${legend}</div><div class="ar-wrap">${rows}</div>`;
 }
 
 // ── ① 監測版位數月趨勢 ─────────────────────────────────────
@@ -1835,30 +1853,30 @@ function renderVsReg(moKey){
   // 以 MoM 正負為軸，所以級距冠軍只要 MoM 轉負也會落在「下跌」側。
   const cls=r=>{
     const hi=r.sp>=VSREG_HI, up=r.mom!=null&&r.mom>=0;
-    if(hi&&up)  return ['高投放 × 成長','#34d399'];
-    if(hi&&!up) return ['高投放 × 下跌','#f87171'];
-    if(!hi&&up) return ['低投放 × 成長','#fbbf24'];
-    return ['低投放 × 下跌','var(--text3)'];
+    if(hi&&up)  return ['高投放 × 成長','#34d399','高↑'];
+    if(hi&&!up) return ['高投放 × 下跌','#f87171','高↓'];
+    if(!hi&&up) return ['低投放 × 成長','#fbbf24','低↑'];
+    return ['低投放 × 下跌','var(--text3)','低↓'];
   };
   const td='border-bottom:1px solid var(--border);font-size:12px;line-height:1.3';
   const th='padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-family:\'DM Mono\',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em';
   el.innerHTML=`<table style="width:100%;border-collapse:collapse">
     <thead><tr style="background:var(--surface2)">
-      <th style="${th}">車款</th><th style="${th}">戰場</th>
-      <th style="${th};text-align:right">本月監測投放</th>
-      <th style="${th};text-align:right">本月掛牌</th>
-      <th style="${th};text-align:right">掛牌 MoM</th>
+      <th style="${th}">車款</th><th class="vs-bg" style="${th}">戰場</th>
+      <th style="${th};text-align:right">監測投放</th>
+      <th style="${th};text-align:right">掛牌</th>
+      <th style="${th};text-align:right">MoM</th>
       <th style="${th};text-align:center">關係</th>
     </tr></thead><tbody>${rows.map(r=>{
-      const [lab,col]=cls(r);
+      const [lab,col,shortLab]=cls(r);
       const isNis=r.brand==='NISSAN';
       return `<tr${isNis?' style="background:rgba(200,245,90,.05)"':''}>
         <td style="${td};color:${isNis?'var(--accent)':'var(--text)'}"><b>${r.brand}</b> ${r.name}</td>
-        <td style="${td};color:var(--text3);font-size:11px">${r.bg.replace(/^戰場./,'')}</td>
+        <td class="vs-bg" style="${td};color:var(--text3);font-size:11px">${r.bg.replace(/^戰場./,'')}</td>
         <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:${r.sp>=VSREG_HI?'var(--text)':'var(--text3)'}">${r.sp>0?(r.sp/10).toFixed(1)+' 萬':'未監測到'}</td>
         <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:var(--text)">${r.reg.toLocaleString()} 台</td>
         <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:${r.mom==null?'var(--text3)':r.mom>=0?'#34d399':'#f87171'}">${r.mom==null?'—':(r.mom>=0?'+':'−')+Math.abs(r.mom).toFixed(1)+'%'}</td>
-        <td style="${td};text-align:center"><span style="font-family:'DM Mono',monospace;font-size:10px;color:${col};border:1px solid ${col}55;border-radius:3px;padding:1px 7px">${lab}</span></td>
+        <td style="${td};text-align:center"><span style="font-family:'DM Mono',monospace;font-size:10px;color:${col};border:1px solid ${col}55;border-radius:3px;padding:1px 7px"><span class="vs-full">${lab}</span><span class="vs-short">${shortLab}</span></span></td>
       </tr>`;}).join('')}</tbody></table>`;
 }
 
