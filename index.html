@@ -298,6 +298,28 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     <div class="tab-group" id="nielsenPeriodGroup"></div>
   </div>
   <div id="nielsenKpiRow" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px"></div>
+  <!-- 第二層：把重心從「花多少錢」轉到 AdIntel 真正可靠的維度 —— 推什麼車、在哪裡有版面 -->
+  <div class="chart-card full" style="margin-bottom:16px">
+    <div class="card-header">
+      <span class="card-title">本月各品牌主推車款<span class="info-tip" data-tip="以 Nielsen 監測到的素材歸屬車款計算，顯示各車款佔該品牌當月監測投放的比重。此處看的是「品牌把力氣放在哪幾款車」的相對順序，不受監測金額絕對值失真的影響，比跨品牌比金額可靠。">ⓘ</span></span>
+      <span class="card-tag">投放重心 · 佔各品牌監測投放比重</span>
+    </div>
+    <div id="nielsenFocusGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px"></div>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.7">
+      ⓘ 讀法：看<b style="color:var(--text2)">順序與集中度</b>，不要看金額。某品牌把 99% 壓在一款車，代表當月只打那一仗；分散在三四款代表全車系鋪。
+    </div>
+  </div>
+  <div class="chart-card full" style="margin-bottom:16px">
+    <div class="card-header">
+      <span class="card-title">比價場域版面地圖<span class="info-tip" data-tip="AdIntel 對「站台直接採購的 Display／Video 版面」捕捉是準確的，因此這張表能可靠回答「誰在車主決策場域有版面、誰沒有」。這是本頁最可信的一張圖。數值為該場域佔該品牌當月監測投放的比重。">ⓘ</span></span>
+      <span class="card-tag">AdIntel 最可信的一張表</span>
+    </div>
+    <div id="nielsenArenaMap" style="overflow-x:auto"></div>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.7">
+      ⓘ 依各品牌監測到的版位歸類；「其他 N 個版位」的彙總列無法拆分，故小額場域可能低估。<br>
+      ⚠ <b style="color:#fbbf24">LINE、TikTok、Threads、Google 聯播網（YouTube 以外）、8891／U-CAR／SUM 完全不在 AdIntel 監測範圍</b>，此表的「無版面」只代表「在可監測場域沒有版面」。
+    </div>
+  </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
     <div class="chart-card">
       <div class="card-header"><span class="card-title" id="nielsenChart1Title">各品牌廣告花費<span class="info-tip" data-tip="Spend 為 Nielsen 估算之數位廣告花費，僅含可監測的 Display／Video，不含電視、報紙、廣播、戶外，FB／LINE 等封閉平台亦偵測不完整。適合品牌間相對比較與跨月趨勢，不代表實際媒體總投資。">ⓘ</span></span><span class="card-tag" id="nielsenChart1Tag">萬元 · Nielsen估算</span></div>
@@ -320,7 +342,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
     <div class="chart-card">
-      <div class="card-header"><span class="card-title">品牌聲量份額 SOV — 月趨勢<span class="info-tip" data-tip="SOV（Share of Voice）＝該品牌數位花費 ÷ 六監測品牌合計花費。僅含 Nielsen 可監測的數位 Display／Video，為六品牌內的相對份額，非全媒體、全市場聲量。">ⓘ</span></span><span class="card-tag" id="nielsenSovTag">花費市占%</span></div>
+      <div class="card-header"><span class="card-title">監測版面份額 — 月趨勢<span class="info-tip" data-tip="＝該品牌被 Nielsen AdIntel 監測到的 Display／Video 花費 ÷ 六品牌合計。這不是 SOV（Share of Voice）：分子分母都只涵蓋監測得到的版位，各品牌的涵蓋率差異極大（2026/11 TOYOTA 77 個版位、NISSAN 僅 3 個）。NISSAN 自 2026/04 起監測涵蓋斷層，該段以虛線表示，不可用於跨月或跨品牌比較。">ⓘ</span></span><span class="card-tag" id="nielsenSovTag">監測份額%</span></div>
       <div class="chart-wrap" style="height:220px"><canvas id="nielsenSovChart"></canvas></div>
     </div>
     <div class="chart-card">
@@ -332,11 +354,15 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   <!-- 品牌整合時間軸：投放 × 促銷 × 掛牌 三線索同框，看因果對應 -->
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
-      <span class="card-title">品牌整合時間軸 — 投放 SOV × 促銷火力</span>
-      <span class="card-tag">2026 年 1–6 月</span>
+      <span class="card-title">品牌整合時間軸 — 投放版面份額 × 促銷火力</span>
+      <span class="card-tag">2026 年</span>
+    </div>
+    <div style="background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);border-left:3px solid #f87171;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:11px;color:#fca5a5;line-height:1.7">
+      <b style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">⚠ 此處的份額不等於真實聲量，不可直接引用為 ESOV／聲量投資判斷</b><br>
+      分母僅含 Nielsen 可監測的 Display／Video，各品牌涵蓋率差異極大。已確認案例：2026/11 NISSAN 實際數位投放約 300 萬元，AdIntel 只捕捉到 1.1 萬元（0.4%），此圖會顯示其份額近 0%。若據此得出「NISSAN 聲量投資不足」是資料假象。NISSAN 自 2026/04 起監測涵蓋斷層，整條線不可用於跨月比較。
     </div>
     <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap" id="timelineBrandBtns"></div>
-    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:4px">SOV%（投放聲量份額）</div>
+    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:4px">監測版面份額%（非真實 SOV）</div>
     <div class="chart-wrap" style="height:200px"><canvas id="timelineShareChart"></canvas></div>
     <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin:10px 0 4px">促銷火力指數（0–5，全車款平均）</div>
     <div class="chart-wrap" style="height:110px"><canvas id="timelinePromoChart"></canvas></div>
@@ -349,7 +375,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
         <thead><tr id="nielsenVehicleHeader" style="background:var(--surface2)">
           <th style="padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">品牌</th>
           <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">花費（萬元）<span style="display:block;font-size:9px;color:rgba(251,146,60,.7);font-weight:400;letter-spacing:0">Nielsen估算</span></th>
-          <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">花費市占</th>
+          <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">監測份額</th>
           <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">曝光</th>
           <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">CPM（元）</th>
           <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">Video%</th>
@@ -396,7 +422,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
       促銷火力＝規則式 0–5 分全車款平均（同「競車促銷方案」頁）｜
       🎪 行銷活動＝促銷方案「品牌活動」列＋手動收錄（cat:'行銷活動'）｜
       📍 線下活動＝上市月曆「活動」類＋手動收錄（cat:'線下活動'）｜
-      SOV＝當月六品牌 Nielsen 數位花費份額（花費單位僅同月內可比）｜
+      監測版面份額＝當月六品牌 Nielsen 監測到的數位花費份額（非真實 SOV；各品牌涵蓋率差異極大，NISSAN 自 2026/04 起斷層）｜
       🖼 廣告素材＝Nielsen 高成效版位＋Q1 主打素材＋手動收錄（cat:'廣告'）｜
       📰 車媒報導＝手動收錄（cat:'車媒報導'，媒體名錄見「車媒風格檢索」）｜
       市場訊號＝車市觀察月報中提及該品牌／車款的條目（關鍵字自動比對）｜
@@ -462,19 +488,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202"></script>
-<script src="data/registrations.js?v=20261202"></script>
-<script src="data/intel.js?v=20261202"></script>
-<script src="data/promos.js?v=20261202"></script>
-<script src="data/nielsen.js?v=20261202"></script>
-<script src="data/strategy.js?v=20261202"></script>
-<script src="data/q1_report.js?v=20261202"></script>
-<script src="data/comp.js?v=20261202"></script>
-<script src="data/kol.js?v=20261202"></script>
-<script src="data/opview.js?v=20261202"></script>
-<script src="data/launch.js?v=20261202"></script>
-<script src="data/actions.js?v=20261202"></script>
-<script src="data/models.js?v=20261202"></script>
+<script src="data/creatives.js?v=20261202b"></script>
+<script src="data/registrations.js?v=20261202b"></script>
+<script src="data/intel.js?v=20261202b"></script>
+<script src="data/promos.js?v=20261202b"></script>
+<script src="data/nielsen.js?v=20261202b"></script>
+<script src="data/strategy.js?v=20261202b"></script>
+<script src="data/q1_report.js?v=20261202b"></script>
+<script src="data/comp.js?v=20261202b"></script>
+<script src="data/kol.js?v=20261202b"></script>
+<script src="data/opview.js?v=20261202b"></script>
+<script src="data/launch.js?v=20261202b"></script>
+<script src="data/actions.js?v=20261202b"></script>
+<script src="data/models.js?v=20261202b"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
@@ -749,8 +775,12 @@ function showIntel(idx,el){
         +card('YTD 累計',y1,'台',`YoY ${sg(yy)}`,cl(yy),STRAT)
         +card('Kicks',c&&c.kicks,'台',`MoM ${sg(pc(c&&c.kicks,pv&&pv.kicks))}`,cl(pc(c&&c.kicks,pv&&pv.kicks)),NIS)
         +card('X-Trail 汽油',c&&c.xtrail,'台',`MoM ${sg(pc(c&&c.xtrail,pv&&pv.xtrail))}`,cl(pc(c&&c.xtrail,pv&&pv.xtrail)),NIS)
-        +(nis?card('數位投放',(nis.totalSp/10).toFixed(0),'萬',
-            `SOV ${nieTot?(nis.totalSp/nieTot*100).toFixed(1):'—'}%`,'var(--text3)',MEDIA):'');
+        +(nis?card('監測投放',(nis.totalSp/10).toFixed(0),'萬',
+            // 不是預算：AdIntel 只看得到監測版位上的 Display／Video，版位數太少就只是一角
+            placementCount(nis)<10
+              ? `⚠ 僅 ${placementCount(nis)} 版位，非預算`
+              : `監測份額 ${nieTot?(nis.totalSp/nieTot*100).toFixed(1):'—'}%`,
+            placementCount(nis)<10?'#fbbf24':'var(--text3)',MEDIA):'');
   }
 
   // ── 段落頁籤：市場段 → 分隔線 → NISSAN 段 → 分隔線 → 全部 ──
@@ -1203,7 +1233,24 @@ function switchCreativeModel(brandKey, period, model, btnEl){
 
 let nielsenCharts={};
 
-// 六品牌固定順序與品牌色（SOV 趨勢 / ESOV / 整合時間軸共用，順序固定不因篩選改變）
+// ── AdIntel 監測涵蓋度工具 ──────────────────────────────────
+// Nielsen AdIntel 只監測特定站台上的 Display／Video 素材，不含搜尋、LINE、
+// 車媒業配、KOL，Meta／YouTube 也只抓得到網頁版版位。各品牌的涵蓋率差異極大，
+// 因此「監測到的金額」不等於媒體預算，跨品牌比較金額沒有意義。
+// 版位數是判斷「這個月是否只看到該品牌的一角」最直接的指標。
+// channels 末筆可能是「其他 N 個版位」的彙總，需併計才是真實版位數。
+function placementCount(d){
+  if(!d || !d.channels || !d.channels.length) return 0;
+  return d.channels.reduce((n,c)=>{
+    const m=/其他\s*(\d+)\s*個版位/.exec(c.name);
+    return n + (m ? parseInt(m[1],10) : 1);
+  },0);
+}
+// NISSAN 的監測值自 2026/04 起出現斷層（1-3月 13-15 個版位、721-1,494 萬，
+// 4月起僅剩 2-4 個版位），研判為買法轉向 AdIntel 不可見的通路。
+const COVERAGE_BREAK={nissan:{from:'apr',note:'2026/04 起監測涵蓋斷層'}};
+
+// 六品牌固定順序與品牌色（監測份額趨勢 / ESOV / 整合時間軸共用，順序固定不因篩選改變）
 const ESOV_BRANDS=[
   {key:'nissan', label:'NISSAN', color:'#c8f55a'},
   {key:'toyota', label:'TOYOTA', color:'#f97316'},
@@ -1243,15 +1290,20 @@ function buildNielsenCharts(){
       const sp   = d ? d.totalSp/10 : 0;
       const imp  = d ? d.totalImp : 0;
       const cpm  = d ? d.cpm : 0;
-      const vid  = d && d.totalSp>0 ? (d.vidSp/d.totalSp*100).toFixed(0)+'%' : '—';
+      // 1-4 月的 toyota／mazda 來源未提供 vidSp，顯示「—」而非 NaN%
+      const vid  = (d && d.totalSp>0 && Number.isFinite(d.vidSp)) ? (d.vidSp/d.totalSp*100).toFixed(0)+'%' : '—';
       const sov  = totalSp>0 ? ((d?.totalSp||0)/totalSp*100).toFixed(0) : 0;
       const sovPct = totalSp>0 ? ((d?.totalSp||0)/totalSp*100).toFixed(1) : '0';
       const cpmColor = !cpm?'var(--text3)':cpm<100?'#34d399':cpm<150?'#fbbf24':'#f87171';
+      // 監測涵蓋度：版位數太少或過度集中，代表只看到該品牌買法的一角，金額不可當預算讀
+      const nPl = placementCount(d);
+      const topPct = d && d.channels && d.channels.length ? d.channels[0].pct : 0;
+      const thin = nPl>0 && (nPl<10 || topPct>80);
       return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;position:relative;overflow:hidden">
         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:${b.color}"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <span style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:${b.color}">${b.label}</span>
-          <span style="font-family:'DM Mono',monospace;font-size:9px;background:${b.color}22;color:${b.color};padding:1px 6px;border-radius:3px">SOV ${sovPct}%</span>
+          <span style="font-family:'DM Mono',monospace;font-size:9px;background:${b.color}22;color:${b.color};padding:1px 6px;border-radius:3px" title="監測版面份額：該品牌監測到的花費 ÷ 六品牌合計。非真實 SOV。">版面 ${sovPct}%</span>
         </div>
         <div style="font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:${sp>0?'var(--text)':'var(--text3)'};line-height:1;margin-bottom:2px">${sp>0?sp.toFixed(1)+'萬':'—'}</div><div style="font-size:9px;color:rgba(251,146,60,.65);margin-bottom:8px;font-family:'DM Mono',monospace">${sp>0?'Nielsen估算':''}</div>
         <div style="display:flex;flex-direction:column;gap:3px">
@@ -1268,9 +1320,13 @@ function buildNielsenCharts(){
             <span style="font-family:'DM Mono',monospace;color:var(--text2)">${vid}</span>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:10px">
-
+            <span style="color:var(--text3)" title="當月監測到有投放的版位數。數量太少代表只看到該品牌買法的一角。">監測版位</span>
+            <span style="font-family:'DM Mono',monospace;color:${thin?'#fbbf24':'var(--text2)'}">${nPl>0?nPl+' 個':'—'}</span>
           </div>
         </div>
+        ${thin?`<div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:9.5px;color:#fbbf24;line-height:1.6">
+          ⚠ 樣本可能不完整${nPl<10?`：僅 ${nPl} 個版位`:''}${topPct>80?`，單一版位佔 ${topPct}%`:''}。<br>此金額不可當作該品牌的媒體預算。
+        </div>`:''}
       </div>`;
     }).join('');
   }
@@ -1367,7 +1423,7 @@ function buildNielsenCharts(){
       if(thead) thead.innerHTML = `
         <th style="padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">品牌</th>
         <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">花費（萬元）<span style=\"display:block;font-size:9px;color:rgba(251,146,60,.7);font-weight:400\">Nielsen估算</span></th>
-        <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">花費市占</th>
+        <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">監測份額</th>
         <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">曝光</th>
         <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">CPM（元）</th>
         <th style="padding:10px 14px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">Video%</th>`;
@@ -1380,15 +1436,25 @@ function buildNielsenCharts(){
     const sovMoList=Object.keys(NIELSEN_MONTHLY);
     const sovMoLabels5=sovMoList.map(m=>MONTH_LABELS[m]||m);
     const sovTagEl=document.getElementById('nielsenSovTag');
-    if(sovTagEl) sovTagEl.textContent=`花費市占% ${sovMoLabels5[0]}–${sovMoLabels5[sovMoLabels5.length-1]}`;
+    if(sovTagEl) sovTagEl.textContent=`監測份額% ${sovMoLabels5[0]}–${sovMoLabels5[sovMoLabels5.length-1]}`;
     const sovTotals5=sovMoList.map(m=>sovBrands5.reduce((s,b)=>s+(NIELSEN_MONTHLY[m]?.[b.key]?.totalSp||0),0));
-    const sovDS=sovBrands5.map(b=>({
-      label:b.label,
-      data:sovMoList.map((m,i)=>{const sp=NIELSEN_MONTHLY[m]?.[b.key]?.totalSp||0;return sovTotals5[i]>0?+(sp/sovTotals5[i]*100).toFixed(1):0;}),
-      borderColor:b.color,backgroundColor:b.color+'22',
-      borderWidth:b.key==='nissan'?3:1.5,borderDash:b.key==='nissan'?[]:[4,3],
-      pointRadius:4,tension:0.3,fill:false,
-    }));
+    const sovDS=sovBrands5.map(b=>{
+      const brk=COVERAGE_BREAK[b.key];
+      const brkAt=brk?sovMoList.indexOf(brk.from):-1;
+      return {
+        label:b.label+(brkAt>=0?'（涵蓋斷層）':''),
+        data:sovMoList.map((m,i)=>{const sp=NIELSEN_MONTHLY[m]?.[b.key]?.totalSp||0;return sovTotals5[i]>0?+(sp/sovTotals5[i]*100).toFixed(1):0;}),
+        borderColor:b.color,backgroundColor:b.color+'22',
+        borderWidth:b.key==='nissan'?3:1.5,
+        // 涵蓋斷層後改虛線：那段不是投放下降，是 AdIntel 看不到了
+        borderDash:b.key==='nissan'?[]:[4,3],
+        segment:brkAt>0?{borderDash:c=>c.p1DataIndex>=brkAt?[2,4]:undefined,
+                         borderColor:c=>c.p1DataIndex>=brkAt?b.color+'66':b.color}:undefined,
+        pointRadius:4,
+        pointStyle:brkAt>0?(ctx=>ctx.dataIndex>=brkAt?'crossRot':'circle'):'circle',
+        tension:0.3,fill:false,
+      };
+    });
     const cSov=document.getElementById('nielsenSovChart').getContext('2d');
     if(nielsenCharts.sov) nielsenCharts.sov.destroy();
     nielsenCharts.sov=new Chart(cSov,{type:'line',data:{labels:sovMoLabels5,datasets:sovDS},
@@ -1531,7 +1597,7 @@ function buildBrandTimeline(){
   if(nielsenCharts.tlShare) nielsenCharts.tlShare.destroy();
   nielsenCharts.tlShare=new Chart(document.getElementById('timelineShareChart').getContext('2d'),{type:'line',
     data:{labels,datasets:[
-      {label:'SOV 投放聲量份額',data:sov,borderColor:brand.color,backgroundColor:brand.color+'22',borderWidth:2.5,pointRadius:4,pointHoverRadius:6,tension:0.3,fill:false},
+      {label:'監測版面份額（非真實 SOV）',data:sov,borderColor:brand.color,backgroundColor:brand.color+'22',borderWidth:2.5,pointRadius:4,pointHoverRadius:6,tension:0.3,fill:false},
     ]},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{labels:{color:'#8892a4',font:{size:10},padding:8,boxWidth:20,boxHeight:2,usePointStyle:true,pointStyle:'line'}},
@@ -1562,14 +1628,105 @@ function buildBrandTimeline(){
     insEl.innerHTML=
       `<span style="font-family:'DM Mono',monospace;color:${brand.color}">${brand.label}</span>　`+
       `上市事件：${evts.length?evts.join('、'):'1–6月無收錄事件'}<br>`+
-      `<span style="color:var(--text3);font-size:10px">判讀：實線（SOV）高於虛線（SOM）代表投放領先市場地位（ESOV 為正，搶份額）；火力柱升高但 SOM 未跟上，優先檢視素材與方案的轉換力，而非加碼預算。</span>`;
+      `<span style="color:var(--text3);font-size:10px">判讀（僅限監測涵蓋完整的品牌，NISSAN 不適用）：實線（監測版面份額）高於虛線（SOM）代表在監測版位上的投放領先市場地位；火力柱升高但 SOM 未跟上，優先檢視素材與方案的轉換力，而非加碼預算。</span>`;
   }
+}
+
+// ── 第二層：投放重心與比價場域版面地圖 ─────────────────────────
+// AdIntel 的金額不可當預算讀，但「推哪款車」「在哪個場域有版面」是可靠的。
+// 這兩張表刻意只呈現「佔該品牌當月監測投放的比重」，不強調絕對金額。
+
+// 車主決策場域分組：依 Publisher 名稱歸類。
+// 同時相容兩種命名——1-9 月為彙總名（Mobile01、Yahoo奇摩），10 月起為
+// 原始版位名（Mobile01-HP、Yahoo奇摩-汽車機車），故一律用 includes 比對。
+const ARENAS=[
+  {id:'mobile01', label:'Mobile01',     desc:'車主討論與比價主場',  match:n=>n.includes('Mobile01')},
+  {id:'autoport', label:'Yahoo 汽車',    desc:'入口站汽車頻道',      match:n=>n.includes('Yahoo奇摩-汽車機車')||n.includes('Yahoo-autos')},
+  {id:'automedia',label:'汽車垂直媒體',   desc:'車訊／車報／試車媒體', match:n=>/汽車日報|Goo車訊|Auto Online|癮車報|發燒車訊|汽車頻道|買車/.test(n)},
+  {id:'news',     label:'新聞入口',       desc:'中時／UDN／自由／ETtoday 等', match:n=>/中時電子報|UDN|自由時報|ETtoday|東森|三立|TVBS|中央社|新頭殼|Yahoo奇摩新聞|PChome|今日傳媒|鏡周刊|CTWANT|蘋果/.test(n)&&!/汽車頻道|發燒車訊|買車/.test(n)},
+  {id:'social',   label:'社群／影音',     desc:'僅網頁版版位，非完整投放', match:n=>/facebook|instagram|YouTube|Dcard|Meta|Dailymotion|WeTV/i.test(n)},
+];
+
+function renderNielsenFocus(mo){
+  const el=document.getElementById('nielsenFocusGrid'); if(!el) return;
+  const m=NIELSEN_MONTHLY[mo]; if(!m) return;
+  el.innerHTML=ESOV_BRANDS.map(b=>{
+    const d=m[b.key];
+    const vs=(d&&d.vehicles||[]).filter(v=>v.sp>0);
+    const tot=vs.reduce((a,v)=>a+v.sp,0);
+    const nPl=placementCount(d);
+    if(!vs.length) return `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:11px 13px">
+      <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:${b.color};margin-bottom:8px">${b.label}</div>
+      <div style="font-size:10px;color:var(--text3)">本月無監測資料</div></div>`;
+    const rows=vs.slice(0,6).map(v=>{
+      const pct=tot>0?v.sp/tot*100:0;
+      // 車款名去掉品牌前綴與「休旅車／汽車」後綴，列表才讀得快
+      const nm=v.name.replace(/^(NISSAN|HONDA|TOYOTA|LEXUS|HINO|馬自達|現代|福特)\s*/,'')
+                     .replace(/(休旅車|貨卡車|商旅車|電動汽車|汽車)$/,'')||v.name;
+      return `<div style="margin-bottom:6px">
+        <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px">
+          <span style="color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:72%">${nm}</span>
+          <span style="font-family:'DM Mono',monospace;color:${pct>=50?b.color:'var(--text3)'}">${pct.toFixed(0)}%</span>
+        </div>
+        <div style="height:3px;background:var(--bg);border-radius:2px;overflow:hidden">
+          <div style="height:100%;width:${Math.max(pct,1.5)}%;background:${b.color};opacity:${pct>=50?.9:.5}"></div>
+        </div></div>`;
+    }).join('');
+    const more=vs.length>6?`<div style="font-size:9px;color:var(--text3);margin-top:4px">…另 ${vs.length-6} 款</div>`:'';
+    return `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:11px 13px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:${b.color}">${b.label}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;color:${nPl<10?'#fbbf24':'var(--text3)'}">${nPl} 版位</span>
+      </div>${rows}${more}</div>`;
+  }).join('');
+}
+
+function renderArenaMap(mo){
+  const el=document.getElementById('nielsenArenaMap'); if(!el) return;
+  const m=NIELSEN_MONTHLY[mo]; if(!m) return;
+  const cell=(b,a)=>{
+    const d=m[b.key]; if(!d||!d.channels||!d.totalSp) return {pct:null,unknown:false};
+    let sp=0, unknown=false;
+    d.channels.forEach(c=>{
+      if(/其他\s*\d+\s*個版位/.test(c.name)){ unknown=true; return; }
+      if(a.match(c.name)) sp+=c.sp;
+    });
+    return {pct:sp/d.totalSp*100, unknown};
+  };
+  const head=ESOV_BRANDS.map(b=>
+    `<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:${b.color};letter-spacing:.06em">${b.label}</th>`).join('');
+  const body=ARENAS.map(a=>{
+    const tds=ESOV_BRANDS.map(b=>{
+      const {pct,unknown}=cell(b,a);
+      if(pct===null) return `<td style="padding:9px 10px;text-align:center;color:var(--text3);font-size:11px">—</td>`;
+      if(pct<0.05) return `<td style="padding:9px 10px;text-align:center;color:#6b7893;font-size:11px" title="在此場域無監測到版面${unknown?'（該品牌有「其他版位」彙總列，小額可能未計入）':''}">無版面</td>`;
+      const strong=pct>=30, mid=pct>=5;
+      return `<td style="padding:9px 10px;text-align:center">
+        <span style="display:inline-block;min-width:52px;font-family:'DM Mono',monospace;font-size:11px;font-weight:${strong?600:400};
+          color:${strong?'#0d1117':mid?'var(--text)':'var(--text2)'};
+          background:${strong?b.color:mid?b.color+'2e':'transparent'};
+          border:1px solid ${strong?b.color:mid?b.color+'55':'var(--border)'};
+          border-radius:4px;padding:2px 6px">${pct>=1?pct.toFixed(0):'<1'}%</span></td>`;
+    }).join('');
+    return `<tr><td style="padding:9px 12px;border-right:1px solid var(--border)">
+      <div style="font-size:12px;color:var(--text)">${a.label}</div>
+      <div style="font-size:9.5px;color:var(--text3)">${a.desc}</div></td>${tds}</tr>`;
+  }).join('');
+  el.innerHTML=`<table style="width:100%;border-collapse:collapse">
+    <thead><tr style="background:var(--surface2)">
+      <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em">車主決策場域</th>${head}
+    </tr></thead><tbody>${body}</tbody></table>`;
 }
 
 // buildNielsenCharts 在各月份分支內會提早 return，故統一在外層包裝加掛 ESOV 與時間軸
 {
   const _obnc=buildNielsenCharts;
-  window.buildNielsenCharts=function(){ _obnc(); buildBrandTimeline(); };
+  window.buildNielsenCharts=function(){
+    _obnc();
+    renderNielsenFocus(nielsenPeriod);
+    renderArenaMap(nielsenPeriod);
+    buildBrandTimeline();
+  };
 }
 
 // 📦 資料已抽離 → data/strategy.js（品牌策略 STRAT_DATA / CASES）
