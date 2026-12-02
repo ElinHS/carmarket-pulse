@@ -128,21 +128,91 @@ const nieMonths = Object.keys(NIE);
 
 // ── 04 Nielsen 數位投放 ──────────────────────────────────────
 {
+  // 「監測到的金額」不等於媒體預算，且各品牌涵蓋率差異極大，故本檔以
+  // 「監測版位數（樣本是否完整）→ 投放重心 → 比價場域版面」為主軸，金額降為輔助。
+  const BRAND_ORDER = ['nissan', 'toyota', 'hyundai', 'ford', 'mazda', 'honda'];
+  // channels 末筆可能是「其他 N 個版位」的彙總，需併計才是真實版位數
+  const placements = x => !x || !x.channels ? 0 : x.channels.reduce((a, c) => {
+    const m = /其他\s*(\d+)\s*個版位/.exec(c.name);
+    return a + (m ? parseInt(m[1], 10) : 1);
+  }, 0);
+  // 車主決策場域。相容兩種版位命名：1–9 月為彙總名（Mobile01、Yahoo奇摩），
+  // 10 月起為原始版位名（Mobile01-HP、Yahoo奇摩-汽車機車），故一律用包含比對。
+  const ARENAS = [
+    ['Mobile01', '車主討論與比價主場', s => s.includes('Mobile01')],
+    ['Yahoo 汽車', '入口站汽車頻道', s => s.includes('Yahoo奇摩-汽車機車') || s.includes('Yahoo-autos')],
+    ['汽車垂直媒體', '車訊／車報／試車媒體', s => /汽車日報|Goo車訊|Auto Online|癮車報|發燒車訊|汽車頻道|買車/.test(s)],
+    ['新聞入口', '中時／UDN／自由／ETtoday 等', s => /中時電子報|UDN|自由時報|ETtoday|東森|三立|TVBS|中央社|新頭殼|Yahoo奇摩新聞|PChome|今日傳媒|鏡周刊|CTWANT|蘋果/.test(s) && !/汽車頻道|發燒車訊|買車/.test(s)],
+    ['社群／影音', '僅網頁版版位，非完整投放', s => /facebook|instagram|YouTube|Dcard|Meta|Dailymotion|WeTV/i.test(s)],
+  ];
+  const arenaPct = (x, match) => {
+    if (!x || !x.channels || !x.totalSp) return null;
+    let sp = 0;
+    x.channels.forEach(c => { if (!/其他\s*\d+\s*個版位/.test(c.name) && match(c.name)) sp += c.sp; });
+    return sp / x.totalSp * 100;
+  };
+
   let md = head('數位廣告投放監測（Nielsen AdIntel）',
-    '金額單位為萬元（原始資料為千元，即 Nielsen 匯出的 Spend(000)）。2026/11 已完成全面正規化：1–5 月的 channels 原為 1/100 尺度、6 月的 totalSp 與 vehicles 原為 100 倍膨脹，均已校正，十個月的 totalSp／channels／vehicles 三欄現已一致，跨月可直接比較絕對金額。');
+    ['⚠ **先讀這段再用本檔的任何數字。**',
+     '',
+     'Nielsen AdIntel 只監測特定站台上的 **Display／Video 素材**。它回答得了「誰在 Mobile01、Yahoo 這些比價場域有版面」，回答不了「誰花了多少錢」。',
+     '',
+     '已確認案例：2026/11 NISSAN 實際數位投放約 **300 萬元**，AdIntel 只捕捉到 **1.1 萬元（0.4%）**。',
+     '',
+     '盲區分三類：⑴格式上不涵蓋——搜尋廣告（SEM／PMax）、車媒業配、KOL、官帳推播；⑵有版位但量體不具代表性——Meta 兩個月全車業僅 91.4 萬（0.18%）、YouTube 258.5 萬（0.51%），抓不到動態消息／Reels；⑶完全未出現——LINE、TikTok、Threads、Google 聯播網（YouTube 以外）、8891／U-CAR／SUM、串流影音、Podcast。',
+     '',
+     '**因此：跨品牌比金額與「SOV」沒有意義**，本檔一律稱「監測份額」而非 SOV。判斷樣本是否可信請先看「監測版位」欄——版位數 < 10 或單一版位 > 80%，代表只看到該品牌買法的一角。',
+     '',
+     'NISSAN 另有涵蓋斷層：1–3 月各有 13–15 個版位、721–1,494 萬，**2026/04 起只剩 2–4 個版位**，研判為買法轉向不可見通路，其跨月趨勢不可引用。',
+     '',
+     '金額單位為萬元（原始資料為千元，即 Nielsen 匯出的 Spend(000)）。2026/11 已完成全面正規化，各月 totalSp／channels／vehicles 三欄一致。'
+    ].join('\n'));
+
   nieMonths.forEach(mo => {
     const d = NIE[mo];
-    const brands = Object.keys(d).filter(k => d[k] && typeof d[k] === 'object' && 'totalSp' in d[k]);
+    const brands = BRAND_ORDER.filter(k => d[k] && typeof d[k] === 'object' && 'totalSp' in d[k]);
     const tot = brands.reduce((a, b) => a + (d[b].totalSp || 0), 0);
     md += `## ${d.label || mo}${d.period ? `（${d.period}）` : ''}\n\n`;
     md += `六品牌合計 ${n(Math.round(tot / 10))} 萬元（原始 ${n(r1(tot))} 千元）\n\n`;
-    md += `| 品牌 | 投放（萬元） | SOV | CPM | 主力車款 |\n|---|---|---|---|---|\n`;
-    brands.sort((a, b) => (d[b].totalSp || 0) - (d[a].totalSp || 0)).forEach(b => {
-      const x = d[b];
-      const top = (x.vehicles || []).slice(0, 2).map(v => `${v.name} ${n(r1(v.sp / 10))}萬`).join('、') || '—';
-      md += `| ${b.toUpperCase()} | ${n(r1(x.totalSp / 10))} | ${tot ? (x.totalSp / tot * 100).toFixed(1) : '0.0'}% | ${x.cpm ?? '—'} | ${top} |\n`;
+
+    md += `### 監測總覽\n\n`;
+    md += `| 品牌 | 監測投放（萬元） | 監測份額 | 監測版位 | CPM | 樣本判讀 |\n|---|---|---|---|---|---|\n`;
+    [...brands].sort((a, b) => (d[b].totalSp || 0) - (d[a].totalSp || 0)).forEach(b => {
+      const x = d[b], np = placements(x), top = x.channels && x.channels.length ? x.channels[0].pct : 0;
+      const flag = np === 0 ? '—'
+        : np < 10 ? `⚠ 僅 ${np} 個版位，不可當預算`
+        : top > 80 ? `⚠ 單一版位佔 ${top}%，結構偏斜`
+        : '涵蓋尚可';
+      md += `| ${b.toUpperCase()} | ${n(r1(x.totalSp / 10))} | ${tot ? (x.totalSp / tot * 100).toFixed(1) : '0.0'}% | ${np || '—'} | ${x.cpm ?? '—'} | ${flag} |\n`;
     });
-    md += `\n`;
+
+    md += `\n### 投放重心（佔各品牌監測投放比重）\n\n`;
+    md += `看的是**順序與集中度**，不是金額。某品牌把 99% 壓在一款車，代表當月只打那一仗。\n\n`;
+    md += `| 品牌 | 主推車款 |\n|---|---|\n`;
+    brands.forEach(b => {
+      const x = d[b], vt = (x.vehicles || []).reduce((a, v) => a + v.sp, 0);
+      // 車款名去掉品牌前綴與「休旅車／汽車」等後綴，表格才讀得快；佔比 <0.5% 的尾巴不列
+      const short = s => s.replace(/^(NISSAN|HONDA|TOYOTA|LEXUS|HINO|馬自達|現代|福特)\s*/, '')
+                          .replace(/(休旅車|貨卡車|商旅車|載貨車|電動汽車|汽車)$/, '') || s;
+      const vs = (x.vehicles || []).filter(v => vt && v.sp / vt * 100 >= 0.5);
+      const list = vs.slice(0, 6).map(v => `${short(v.name)} ${(v.sp / vt * 100).toFixed(0)}%`).join('、')
+        + (vs.length > 6 ? `（另 ${vs.length - 6} 款）` : '') || '—';
+      md += `| ${b.toUpperCase()} | ${list} |\n`;
+    });
+
+    md += `\n### 比價場域版面地圖\n\n`;
+    md += `AdIntel 對「站台直接採購的版面」捕捉準確，這是本檔**最可信的一張表**。數值為該場域佔該品牌當月監測投放的比重。\n\n`;
+    md += `| 車主決策場域 | ${brands.map(b => b.toUpperCase()).join(' | ')} |\n|---|${brands.map(() => '---').join('|')}|\n`;
+    ARENAS.forEach(([label, desc, match]) => {
+      const cells = brands.map(b => {
+        const p = arenaPct(d[b], match);
+        return p === null ? '—' : p < 0.05 ? '無版面' : p >= 1 ? `${p.toFixed(0)}%` : '<1%';
+      });
+      md += `| ${label}（${desc}） | ${cells.join(' | ')} |\n`;
+    });
+    md += `\n「其他 N 個版位」的彙總列無法拆分，小額場域可能低估。「無版面」只代表**在可監測場域**沒有版面——LINE、TikTok、GDN、8891／U-CAR 本來就不在監測範圍內。\n`;
+
+    md += `\n### 各品牌觀察\n\n`;
     brands.forEach(b => {
       if (d[b].note) md += `- **${b.toUpperCase()}**：${clean(d[b].note)}\n`;
     });
@@ -358,7 +428,7 @@ ${Object.values(COMP).map(b => `| ${b.label} | ${(b.models || []).filter(m => m.
 | 01_掛牌數_NISSAN.md | 2024–2026 逐月掛牌，含月度註記 |
 | 02_競品四大戰場.md | 四個級距的競品掛牌與市占，含異常值註記 |
 | 03_競車促銷方案.md | 六品牌逐車款逐月促銷方案 |
-| 04_數位廣告投放_Nielsen.md | 六品牌逐月投放金額、SOV、主力車款與觀察 |
+| 04_數位廣告投放_Nielsen.md | 六品牌逐月監測總覽（含監測版位數與樣本判讀）、投放重心、比價場域版面地圖、各品牌觀察。**開頭的口徑警語務必先讀** |
 | 05_車市銷售觀察月報.md | ${INTEL.length} 則月報，最主要的敘事來源 |
 | 06_品牌動態與新車時程.md | 新車上市時程與品牌行銷活動 |
 | 07_車媒與KOL.md | 車媒風格與 KOL 檢索 |
