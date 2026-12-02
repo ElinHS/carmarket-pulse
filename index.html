@@ -47,6 +47,35 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 .ar-bar i{display:flex;align-items:center;justify-content:center;min-width:2px;transition:none}
 .ar-bar em{font-family:'DM Mono',monospace;font-size:10px;font-style:normal;color:#0d1117;font-weight:600}
 #page-nielsen .vs-short{display:none}
+
+/* ── 寬表格的手機可讀性 ───────────────────────────────────
+   五張寬表在 390px 下是容器寬的 1.4–4.1 倍，雖然都在 overflow-x:auto 裡
+   不會破版，但捲到右邊就不知道在看哪一列。把第一欄（列標籤）固定住。
+   固定格給不透明底色＋右側陰影，讀起來就像凍結窗格；有底色的列
+   （NISSAN 高亮）在該格會少掉底色，是這個作法可接受的取捨。 */
+@media(max-width:900px){
+  #compOverviewTable th:first-child, #compOverviewTable td:first-child,
+  #promoTableWrap table th:first-child, #promoTableWrap table td:first-child,
+  #page-sales table th:first-child, #page-sales table td:first-child,
+  #launchBody table th:first-child, #launchBody table td:first-child{
+    position:sticky;left:0;z-index:3;background:var(--surface);
+    box-shadow:6px 0 10px -6px rgba(0,0,0,.8)}
+  /* compTable 第一欄是排名，固定它沒意義：隱藏後改固定「品牌／車款」 */
+  #compTable th:first-child, #compTable td:first-child{display:none}
+  #compTable th:nth-child(2), #compTable td:nth-child(2){
+    position:sticky;left:0;z-index:3;background:var(--surface);
+    box-shadow:6px 0 10px -6px rgba(0,0,0,.8)}
+  /* KPI 卡在窄螢幕欄數過多會切字（compKpiStrip 4 欄只剩 77px、
+     nielsenKpiRow 6 欄只剩 42px），改為較少欄數 */
+  #compKpiStrip{grid-template-columns:1fr 1fr !important}
+  #nielsenKpiRow{grid-template-columns:repeat(3,1fr) !important}
+  #yoyGrid{grid-template-columns:1fr 1fr !important}
+  /* 可左右捲動的提示：很多人不會發現表格能捲 */
+  .scroll-hint{position:relative}
+  .scroll-hint::before{content:'← 可左右捲動 →';display:block;
+    font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);
+    text-align:right;padding:0 2px 4px;letter-spacing:.04em}
+}
 @media(max-width:700px){
   .ar-top{flex-wrap:wrap;gap:6px}
   .ar-dec{margin-left:0}
@@ -264,7 +293,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   </div>
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header"><span class="card-title">四戰場一覽 — NISSAN 對戰位置</span><span class="card-tag" id="compOverviewTag">YTD 累計</span></div>
-    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px" id="compOverviewTable"></table></div>
+    <div class="scroll-hint" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px" id="compOverviewTable"></table></div>
   </div>
   <div id="compKpiStrip" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px"></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
@@ -279,7 +308,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   </div>
   <div class="chart-card full">
     <div class="card-header"><span class="card-title" id="compTableTitle">掛牌數明細</span></div>
-    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px" id="compTable"></table></div>
+    <div class="scroll-hint" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px" id="compTable"></table></div>
     <div id="compTableFoot" style="display:flex;flex-direction:column;gap:3px;padding:10px 4px 2px;border-top:1px solid var(--border);margin-top:8px;font-size:10px;color:var(--text3);font-family:'DM Mono','Noto Sans TC',monospace;line-height:1.7"></div>
   </div>
 </div>
@@ -317,7 +346,8 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     <span style="font-size:12px;color:var(--text2);margin-left:12px">Q1競品集體加碼優惠、Ford Territory掀背影音破圈、HYUNDAI加速EV化布局</span>
   </div>
   <div id="promoIntensityStrip" style="margin-bottom:16px"></div>
-  <div id="promoTableWrap"></div>
+  <!-- 自己的橫向捲動容器：否則寬表格會讓整個 #pageWrap 一起左右捲 -->
+  <div id="promoTableWrap" class="scroll-hint" style="overflow-x:auto"></div>
 </div>
 
 <!-- PAGE 5: 數位廣告監測 -->
@@ -569,19 +599,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202w"></script>
-<script src="data/registrations.js?v=20261202w"></script>
-<script src="data/intel.js?v=20261202w"></script>
-<script src="data/promos.js?v=20261202w"></script>
-<script src="data/nielsen.js?v=20261202w"></script>
-<script src="data/strategy.js?v=20261202w"></script>
-<script src="data/q1_report.js?v=20261202w"></script>
-<script src="data/comp.js?v=20261202w"></script>
-<script src="data/kol.js?v=20261202w"></script>
-<script src="data/opview.js?v=20261202w"></script>
-<script src="data/launch.js?v=20261202w"></script>
-<script src="data/actions.js?v=20261202w"></script>
-<script src="data/models.js?v=20261202w"></script>
+<script src="data/creatives.js?v=20261202y"></script>
+<script src="data/registrations.js?v=20261202y"></script>
+<script src="data/intel.js?v=20261202y"></script>
+<script src="data/promos.js?v=20261202y"></script>
+<script src="data/nielsen.js?v=20261202y"></script>
+<script src="data/strategy.js?v=20261202y"></script>
+<script src="data/q1_report.js?v=20261202y"></script>
+<script src="data/comp.js?v=20261202y"></script>
+<script src="data/kol.js?v=20261202y"></script>
+<script src="data/opview.js?v=20261202y"></script>
+<script src="data/launch.js?v=20261202y"></script>
+<script src="data/actions.js?v=20261202y"></script>
+<script src="data/models.js?v=20261202y"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
