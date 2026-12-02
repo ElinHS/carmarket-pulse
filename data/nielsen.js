@@ -342,7 +342,7 @@ const NIELSEN_MONTHLY={
   },
   nov:{label:'2026年 11月',period:'2026/11/01–11/30',
     nissan:{totalImp:154703,totalSp:11.47,dispSp:2.05,vidSp:9.42,cpm:74,
-      note:'11月僅1.1萬元（10月291萬，-99.6%），SOV 0.0%，是本資料區間首度幾乎退出監測名單。10月獨佔99.3%預算的X-Trail（289萬）直接歸零，中時電子報版位同步停投。全月只有兩筆：①QASHQAI品牌認知影音0.9萬——11/16 Yahoo奇摩新聞3.1萬次、11/19 YouTube 10.2萬次，100%影音，落地頁 event.nissan.com.tw/Q_X_POWER，這是QASHQAI首度出現在監測資料中，研判為上市前暖身；②Kicks在facebook的2千元程式化餘量，活動代碼仍是202106KICKS，屬長期掛著的試乘再行銷而非當月檔期。⚠同月FORD Territory投3,316萬、HYUNDAI KONA投3,567萬，兩者正面對上X-Trail與Kicks；NISSAN在對手大舉進場的月份選擇完全不投。對照掛牌：停投的X-Trail汽油版反而+12.6%（196台）、幾乎未投的Kicks -9.0%（474台），單月投放與掛牌未見正相關。',
+      note:'⚠本月數字與實際投放有重大落差，不可當作 NISSAN 的媒體預算：品牌端確認11月實際數位投放約300萬元，Nielsen AdIntel 僅捕捉到1.1萬元（約0.4%）。本頁所有金額應讀為「在 AdIntel 監測版位上被捕捉到的 Display／Video」，缺口研判落在 AdIntel 數位 panel 不涵蓋的通路：Meta 動態消息／IG、LINE、搜尋廣告（SEM／PMax）、程式化長尾站台、車媒業配與 KOL。監測到的兩筆：①QASHQAI 品牌認知影音0.9萬——11/16 Yahoo奇摩新聞3.1萬次、11/19 YouTube 10.2萬次，100%影音，落地頁 event.nissan.com.tw/Q_X_POWER，為 QASHQAI 首度出現在監測資料中，研判為上市前暖身；②Kicks 在 facebook 的2千元程式化餘量（活動代碼仍是202106KICKS，屬長期掛著的試乘再行銷）。10月獨佔99.3%預算的 X-Trail（289萬，中時電子報直購）本月歸零。📌仍成立的判讀：AdIntel 對站台直購的捕捉是準確的（同月 FORD Territory 3,316萬、HYUNDAI KONA 3,567萬皆為 Mobile01 直購，完整入帳），因此可確認 NISSAN 11月在 Mobile01 等車主比價場域沒有版面——300萬若投在社群與搜尋，觸及的是不同漏斗階段，與 FORD／HYUNDAI 不在同一戰場。📌另注意：NISSAN 監測值自4月起出現斷層（1-3月 13-15個版位、721-1,494萬，4月起僅2-4個版位），研判為買法轉向 AdIntel 不可見的通路，跨月比較需謹慎。',
       channels:[{name:"YouTube-HP",sp:7.22,pct:63.0},{name:"Yahoo奇摩新聞",sp:2.2,pct:19.2},{name:"facebook-HP",sp:2.05,pct:17.9}],
       vehicles:[{name:"NISSAN QASHQAI休旅車",sp:9.42,imp:132741,vidPct:100.0},{name:"NISSAN Kicks休旅車",sp:2.05,imp:21962,vidPct:0.0}]},
     toyota:{totalImp:1277249943,totalSp:197634.13,dispSp:184373.93,vidSp:13260.2,cpm:155,
