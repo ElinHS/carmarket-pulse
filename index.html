@@ -281,14 +281,6 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 
 <!-- PAGE 5: 數位廣告監測 -->
 <div class="page" id="page-nielsen">
-  <!-- Nielsen 資料範圍聲明橫幅 -->
-  <div style="background:linear-gradient(90deg,rgba(251,146,60,.12) 0%,rgba(251,146,60,.06) 100%);border:1px solid rgba(251,146,60,.35);border-left:3px solid #fb923c;border-radius:8px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px">
-    <span style="font-size:14px;flex-shrink:0;margin-top:1px">⚠️</span>
-    <div>
-      <span style="font-family:'DM Mono',monospace;font-size:10px;font-weight:600;color:#fb923c;letter-spacing:.08em">資料範圍聲明</span>
-      <span style="font-size:11px;color:#b0b8cc;margin-left:10px">本頁數據僅限 Nielsen AdIntel <b style="color:#e8eaf0">數位網路素材（Display／Video）</b>，<b style="color:#e8eaf0">不含電視、報紙、廣播、戶外廣告</b>。台灣汽車品牌傳統媒體預算估計佔總投資 40–60%，Spend 為 Nielsen 估算值，不代表品牌實際媒體總投資。</span>
-    </div>
-  </div>
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
     <div style="display:flex;align-items:center;gap:10px">
       <span style="background:rgba(200,245,90,.1);border:1px solid rgba(200,245,90,.3);color:var(--accent);font-family:'DM Mono',monospace;font-size:10px;padding:3px 10px;border-radius:3px;letter-spacing:.08em">Nielsen AdIntel</span>
@@ -297,11 +289,26 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     <!-- 月份頁籤由 NIELSEN_MONTHLY 動態產生（見 index.html 中 ALL_MONTHS 的說明） -->
     <div class="tab-group" id="nielsenPeriodGroup"></div>
   </div>
-  <div id="nielsenKpiRow" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px"></div>
+  <!-- ① 這個月的資料能不能信？——聲明、涵蓋度、版位數趨勢三者合併，取代原本 6×6 的 KPI 矩陣 -->
+  <div class="chart-card full" style="margin-bottom:16px">
+    <div class="card-header">
+      <span class="card-title">① 這個月的資料能不能信？<span class="info-tip" data-tip="監測版位數是判斷「是否只看到該品牌買法的一角」最直接的指標。版位數少於 10 個，或單一版位超過 80%，代表樣本不完整，當月金額不可當作該品牌的媒體預算。">ⓘ</span></span>
+      <span class="card-tag">監測涵蓋度</span>
+    </div>
+    <div style="background:rgba(251,146,60,.08);border-left:3px solid #fb923c;border-radius:6px;padding:9px 14px;margin-bottom:14px;font-size:11px;color:#b0b8cc;line-height:1.7">
+      <b style="color:#fb923c;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">AdIntel 看得到什麼</b>　只有<b style="color:#e8eaf0">監測站台上的 Display／Video 版面</b>。<b style="color:#e8eaf0">完全不含</b> LINE、TikTok、搜尋廣告（SEM／PMax）、Google 聯播網、8891／U-CAR、車媒業配與 KOL；Meta 僅抓得到網頁版版位（兩個月全車業 91.4 萬、佔 0.18%）。已證實 2026/11 NISSAN 實際投放約 300 萬元而監測僅 1.1 萬（0.4%）。<b style="color:#fbbf24">金額不可當預算讀，請看版位與車款。</b>
+    </div>
+    <div id="nielsenKpiRow" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px"></div>
+    <div class="card-header" style="margin-top:4px">
+      <span class="card-title" style="font-size:12px">監測版位數 — 月趨勢<span class="info-tip" data-tip="版位數比金額誠實：它直接反映 AdIntel 這個月「看到了多少」。NISSAN 自 2026/04 起由 90 個版位驟降至 3 個，而 11 月實際投放約 300 萬，可見是買法轉向不可見通路，不是投放停止。">ⓘ</span></span>
+      <span class="card-tag">涵蓋穩定度，比金額誠實</span>
+    </div>
+    <div class="chart-wrap" style="height:180px"><canvas id="nielsenCoverChart"></canvas></div>
+  </div>
   <!-- 第二層：把重心從「花多少錢」轉到 AdIntel 真正可靠的維度 —— 推什麼車、在哪裡有版面 -->
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
-      <span class="card-title">本月各品牌主推車款<span class="info-tip" data-tip="以 Nielsen 監測到的素材歸屬車款計算，顯示各車款佔該品牌當月監測投放的比重。此處看的是「品牌把力氣放在哪幾款車」的相對順序，不受監測金額絕對值失真的影響，比跨品牌比金額可靠。">ⓘ</span></span>
+      <span class="card-title">② 誰在推什麼車？<span class="info-tip" data-tip="以 Nielsen 監測到的素材歸屬車款計算，顯示各車款佔該品牌當月監測投放的比重。此處看的是「品牌把力氣放在哪幾款車」的相對順序，不受監測金額絕對值失真的影響，比跨品牌比金額可靠。">ⓘ</span></span>
       <span class="card-tag">投放重心 · 佔各品牌監測投放比重</span>
     </div>
     <div id="nielsenFocusGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px"></div>
@@ -311,7 +318,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   </div>
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
-      <span class="card-title">比價場域版面地圖<span class="info-tip" data-tip="AdIntel 對「站台直接採購的 Display／Video 版面」捕捉是準確的，因此這張表能可靠回答「誰在車主決策場域有版面、誰沒有」。這是本頁最可信的一張圖。數值為該場域佔該品牌當月監測投放的比重。">ⓘ</span></span>
+      <span class="card-title">③ 誰在哪裡有版面？<span class="info-tip" data-tip="AdIntel 對「站台直接採購的 Display／Video 版面」捕捉是準確的，因此這張表能可靠回答「誰在車主決策場域有版面、誰沒有」。這是本頁最可信的一張圖。數值為該場域佔該品牌當月監測投放的比重。">ⓘ</span></span>
       <span class="card-tag">AdIntel 最可信的一張表</span>
     </div>
     <div id="nielsenArenaMap" style="overflow-x:auto"></div>
@@ -320,6 +327,26 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
       ⚠ <b style="color:#fbbf24">LINE、TikTok、Threads、Google 聯播網（YouTube 以外）、8891／U-CAR／SUM 完全不在 AdIntel 監測範圍</b>，此表的「無版面」只代表「在可監測場域沒有版面」。
     </div>
   </div>
+  <!-- ④ 投了之後賣得如何？四戰場追蹤車款的投放 × 掛牌對照 -->
+  <div class="chart-card full" style="margin-bottom:16px">
+    <div class="card-header">
+      <span class="card-title">④ 投了之後賣得如何？<span class="info-tip" data-tip="把四戰場 27 款追蹤車款的當月監測投放與掛牌擺在一起。以 100 萬元為高低投放分界，配合掛牌 MoM 的正負，分成四種關係。單月對照只呈現同時性，不證明因果——掛牌同時受產品週期、交車排程與促銷影響。">ⓘ</span></span>
+      <span class="card-tag">投放 × 掛牌，同月對照</span>
+    </div>
+    <div id="nielsenVsReg" style="overflow-x:auto"></div>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.7">
+      ⓘ 僅列四戰場追蹤車款（含 NISSAN 四車，即使零投放）。高／低投放以 <b style="color:var(--text2)">100 萬元</b> 為界，成長／下跌看掛牌 MoM 正負——<b style="color:var(--text2)">象限標籤是中性描述，不是因果判語</b>，級距冠軍只要 MoM 轉負也會落在下跌側。<br>
+      ⓘ 一筆素材涵蓋兩款車時（如「馬自達CX-30/CX-5休旅車」）無法拆分，會同時計入兩款，故合計會略大於品牌總額。<br>
+      ⚠ <b style="color:#fbbf24">這是同時性對照，不是因果</b>：掛牌同時受產品週期、交車排程與促銷影響，而監測投放又低估真實投放。請搭配競品掛牌比對頁的車款註記一起讀。
+    </div>
+  </div>
+  <!-- 以下為參考數據：全部在回答「誰花了多少錢／多便宜／多少曝光」，而本頁資料不適合跨品牌回答這類問題，故預設收合 -->
+  <details id="nielsenRefDetails" style="margin-bottom:16px">
+    <summary style="cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:11px 16px;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--text2);list-style:none">
+      📊 參考數據（金額、Display／Video、CPM、曝光量、份額趨勢、渠道組合、整合時間軸、監測總覽、素材截圖）
+      <span style="color:var(--text3);font-size:10px;margin-left:8px">— 這些都在比較跨品牌金額與效率，本頁資料不適合回答，點開前請先讀上方 ① 的口徑說明</span>
+    </summary>
+    <div style="padding-top:16px">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
     <div class="chart-card">
       <div class="card-header"><span class="card-title" id="nielsenChart1Title">各品牌廣告花費<span class="info-tip" data-tip="Spend 為 Nielsen 估算之數位廣告花費，僅含可監測的 Display／Video，不含電視、報紙、廣播、戶外，FB／LINE 等封閉平台亦偵測不完整。適合品牌間相對比較與跨月趨勢，不代表實際媒體總投資。">ⓘ</span></span><span class="card-tag" id="nielsenChart1Tag">萬元 · Nielsen估算</span></div>
@@ -399,6 +426,8 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     </div>
     <div id="nielsenBrandSummary" style="display:grid;grid-template-columns:1fr;gap:16px"></div>
   </div>
+    </div>
+  </details>
 </div>
 
 <!-- PAGE: 品牌行動 × 銷量 -->
@@ -488,19 +517,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202e"></script>
-<script src="data/registrations.js?v=20261202e"></script>
-<script src="data/intel.js?v=20261202e"></script>
-<script src="data/promos.js?v=20261202e"></script>
-<script src="data/nielsen.js?v=20261202e"></script>
-<script src="data/strategy.js?v=20261202e"></script>
-<script src="data/q1_report.js?v=20261202e"></script>
-<script src="data/comp.js?v=20261202e"></script>
-<script src="data/kol.js?v=20261202e"></script>
-<script src="data/opview.js?v=20261202e"></script>
-<script src="data/launch.js?v=20261202e"></script>
-<script src="data/actions.js?v=20261202e"></script>
-<script src="data/models.js?v=20261202e"></script>
+<script src="data/creatives.js?v=20261202f"></script>
+<script src="data/registrations.js?v=20261202f"></script>
+<script src="data/intel.js?v=20261202f"></script>
+<script src="data/promos.js?v=20261202f"></script>
+<script src="data/nielsen.js?v=20261202f"></script>
+<script src="data/strategy.js?v=20261202f"></script>
+<script src="data/q1_report.js?v=20261202f"></script>
+<script src="data/comp.js?v=20261202f"></script>
+<script src="data/kol.js?v=20261202f"></script>
+<script src="data/opview.js?v=20261202f"></script>
+<script src="data/launch.js?v=20261202f"></script>
+<script src="data/actions.js?v=20261202f"></script>
+<script src="data/models.js?v=20261202f"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
@@ -1286,49 +1315,30 @@ function buildNielsenCharts(){
     const kpiBrandData = kpiBrands.map(b=>({...b, d:mo?.[b.key]||null}));
     const totalSp = kpiBrandData.reduce((s,b)=>s+(b.d?.totalSp||0),0);
 
+    // 精簡版涵蓋度卡：主角是「監測版位數」，不是金額。
+    // 版位數少於 10 個或單一版位超過 80%，代表只看到該品牌買法的一角。
     kpiEl.style.gridTemplateColumns = 'repeat(6,1fr)';
     kpiEl.innerHTML = kpiBrandData.map(b=>{
       const d = b.d;
-      const sp   = d ? d.totalSp/10 : 0;
-      const imp  = d ? d.totalImp : 0;
-      const cpm  = d ? d.cpm : 0;
-      // 1-4 月的 toyota／mazda 來源未提供 vidSp，顯示「—」而非 NaN%
-      const vid  = (d && d.totalSp>0 && Number.isFinite(d.vidSp)) ? (d.vidSp/d.totalSp*100).toFixed(0)+'%' : '—';
-      const sov  = totalSp>0 ? ((d?.totalSp||0)/totalSp*100).toFixed(0) : 0;
+      const sp     = d ? d.totalSp/10 : 0;
       const sovPct = totalSp>0 ? ((d?.totalSp||0)/totalSp*100).toFixed(1) : '0';
-      const cpmColor = !cpm?'var(--text3)':cpm<100?'#34d399':cpm<150?'#fbbf24':'#f87171';
-      // 監測涵蓋度：版位數太少或過度集中，代表只看到該品牌買法的一角，金額不可當預算讀
-      const nPl = placementCount(d);
+      const nPl    = placementCount(d);
       const topPct = d && d.channels && d.channels.length ? d.channels[0].pct : 0;
-      const thin = nPl>0 && (nPl<10 || topPct>80);
-      return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;position:relative;overflow:hidden">
+      const thin   = nPl>0 && (nPl<10 || topPct>80);
+      let verdict, vColor;
+      if(!nPl){ verdict='本月無監測資料'; vColor='var(--text3)'; }
+      else if(nPl<10){ verdict=`⚠ 僅 ${nPl} 個版位，金額不可當預算`; vColor='#fbbf24'; }
+      else if(topPct>80){ verdict=`⚠ 單一版位佔 ${topPct}%，結構偏斜`; vColor='#fbbf24'; }
+      else { verdict='涵蓋尚可'; vColor='#34d399'; }
+      return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 14px;position:relative;overflow:hidden">
         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:${b.color}"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:${b.color}">${b.label}</span>
-          <span style="font-family:'DM Mono',monospace;font-size:9px;background:${b.color}22;color:${b.color};padding:1px 6px;border-radius:3px" title="監測版面份額：該品牌監測到的花費 ÷ 六品牌合計。非真實 SOV。">版面 ${sovPct}%</span>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:${b.color};margin-bottom:9px">${b.label}</div>
+        <div style="display:flex;align-items:baseline;gap:5px">
+          <span style="font-family:'DM Mono',monospace;font-size:22px;font-weight:500;line-height:1;color:${nPl?(thin?'#fbbf24':'var(--text)'):'var(--text3)'}">${nPl||'—'}</span>
+          <span style="font-size:10px;color:var(--text3)">個監測版位</span>
         </div>
-        <div style="font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:${sp>0?'var(--text)':'var(--text3)'};line-height:1;margin-bottom:2px">${sp>0?sp.toFixed(1)+'萬':'—'}</div><div style="font-size:9px;color:rgba(251,146,60,.65);margin-bottom:8px;font-family:'DM Mono',monospace">${sp>0?'Nielsen估算':''}</div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <div style="display:flex;justify-content:space-between;font-size:10px">
-            <span style="color:var(--text3)">曝光</span>
-            <span style="font-family:'DM Mono',monospace;color:var(--text2)">${imp>=10000000?(imp/10000000).toFixed(1)+'億':imp>=10000?(imp/10000).toFixed(0)+'萬':'—'}</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:10px">
-            <span style="color:var(--text3)">CPM</span>
-            <span style="font-family:'DM Mono',monospace;color:${cpmColor}">${cpm>0?cpm+'元':'—'}</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:10px">
-            <span style="color:var(--text3)">Video%</span>
-            <span style="font-family:'DM Mono',monospace;color:var(--text2)">${vid}</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:10px">
-            <span style="color:var(--text3)" title="當月監測到有投放的版位數。數量太少代表只看到該品牌買法的一角。">監測版位</span>
-            <span style="font-family:'DM Mono',monospace;color:${thin?'#fbbf24':'var(--text2)'}">${nPl>0?nPl+' 個':'—'}</span>
-          </div>
-        </div>
-        ${thin?`<div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:9.5px;color:#fbbf24;line-height:1.6">
-          ⚠ 樣本可能不完整${nPl<10?`：僅 ${nPl} 個版位`:''}${topPct>80?`，單一版位佔 ${topPct}%`:''}。<br>此金額不可當作該品牌的媒體預算。
-        </div>`:''}
+        <div style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;margin-top:6px">${sp>0?sp.toFixed(1)+'萬':'—'}　份額 ${sovPct}%</div>
+        <div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:10px;line-height:1.5;color:${vColor}">${verdict}</div>
       </div>`;
     }).join('');
   }
@@ -1739,6 +1749,100 @@ function renderArenaMap(mo){
     </tr></thead><tbody>${body}${restRow}</tbody></table>`;
 }
 
+// ── ① 監測版位數月趨勢 ─────────────────────────────────────
+// 版位數比金額誠實：它直接反映 AdIntel 這個月「看到了多少」。
+// NISSAN 由 3 月的 90 個驟降至 4 月的 3 個，而 11 月實際投放約 300 萬，
+// 可見是買法轉向不可見通路，不是投放停止。
+function renderCoverChart(){
+  const el=document.getElementById('nielsenCoverChart');
+  if(!el||typeof Chart==='undefined') return;
+  const mos=Object.keys(NIELSEN_MONTHLY);
+  const ds=ESOV_BRANDS.map(b=>({
+    label:b.label,
+    data:mos.map(m=>placementCount(NIELSEN_MONTHLY[m]?.[b.key])||null),
+    borderColor:b.color, backgroundColor:b.color+'22',
+    borderWidth:b.key==='nissan'?3:1.5,
+    borderDash:b.key==='nissan'?[]:[4,3],
+    pointRadius:3, tension:0.3, fill:false, spanGaps:true,
+  }));
+  if(nielsenCharts.cover) nielsenCharts.cover.destroy();
+  nielsenCharts.cover=new Chart(el.getContext('2d'),{type:'line',
+    data:{labels:mos.map(m=>MONTH_LABELS[m]||m),datasets:ds},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'right',labels:{color:'#8892a4',font:{size:10},padding:6,boxWidth:20,boxHeight:2,usePointStyle:true,pointStyle:'line'}},
+        tooltip:{backgroundColor:'#1a1e28',borderColor:'#2e3548',borderWidth:1,bodyColor:'#e8eaf0',mode:'index',intersect:false,
+          callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y} 個版位`}}},
+      scales:{x:{ticks:{color:'#8896b0',font:{size:11}},grid:{color:'#1a1e28'},border:{color:'#252a38'}},
+        y:{ticks:{color:'#8896b0',font:{size:10},callback:v=>v+' 個'},grid:{color:'#1a1e28'},border:{color:'#252a38'},min:0}}}});
+}
+
+// ── ④ 投放 × 掛牌對照 ──────────────────────────────────────
+// 以四戰場 27 款追蹤車款為主體（而非 Nielsen 的全部品項），因為只有這些車款
+// 同時有掛牌可對。高／低投放以 100 萬元為界，配合掛牌 MoM 正負分四種關係。
+const VSREG_HI = 1000;   // 千元；= 100 萬元
+function compToNielsenSp(modelName, mo){
+  // 車款名比對：去掉動力別後綴，再要求命中處之後不是數字（否則 CX-3 會配到 CX-30）
+  const norm=s=>s.toUpperCase().replace(/[\s\-－—／\/]/g,'');
+  const key=norm(modelName.replace(/\s*(汽油版|e-POWER|e:HEV)\s*/g,''));
+  if(key.length<3) return {sp:0,names:[]};
+  let sp=0; const names=[];
+  ['nissan','toyota','honda','ford','hyundai','mazda'].forEach(bk=>{
+    ((mo&&mo[bk]&&mo[bk].vehicles)||[]).forEach(v=>{
+      const hay=norm(v.name), i=hay.indexOf(key);
+      if(i<0) return;
+      const nx=hay[i+key.length];
+      if(nx&&/[0-9]/.test(nx)) return;
+      sp+=v.sp; names.push(v.name);
+    });
+  });
+  return {sp,names};
+}
+function renderVsReg(moKey){
+  const el=document.getElementById('nielsenVsReg'); if(!el) return;
+  const mo=NIELSEN_MONTHLY[moKey]; if(!mo||typeof COMP_DATA==='undefined') return;
+  const prevKey=ALL_MONTHS[ALL_MONTHS.indexOf(moKey)-1];
+  const rows=[];
+  Object.values(COMP_DATA).forEach(bg=>(bg.models||[]).forEach(m=>{
+    const reg=m.data[moKey], prev=prevKey?m.data[prevKey]:null;
+    if(reg==null) return;
+    const {sp,names}=compToNielsenSp(m.name,mo);
+    if(sp<=0 && m.brand!=='NISSAN') return;      // 零投放只保留 NISSAN，否則 27 列太雜
+    const mom=(prev!=null&&prev>0)?(reg/prev-1)*100:null;
+    rows.push({brand:m.brand,name:m.name,sp,names,reg,mom,bg:bg.label});
+  }));
+  if(!rows.length){ el.innerHTML='<div style="padding:14px;font-size:11px;color:var(--text3)">本月無可對照的車款</div>'; return; }
+  rows.sort((a,b)=>b.sp-a.sp);
+  // 標籤刻意保持中性：這是「投放高低 × 自身掛牌動能」的象限，不是因果判語。
+  // 以 MoM 正負為軸，所以級距冠軍只要 MoM 轉負也會落在「下跌」側。
+  const cls=r=>{
+    const hi=r.sp>=VSREG_HI, up=r.mom!=null&&r.mom>=0;
+    if(hi&&up)  return ['高投放 × 成長','#34d399'];
+    if(hi&&!up) return ['高投放 × 下跌','#f87171'];
+    if(!hi&&up) return ['低投放 × 成長','#fbbf24'];
+    return ['低投放 × 下跌','var(--text3)'];
+  };
+  const td='padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px';
+  const th='padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-family:\'DM Mono\',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em';
+  el.innerHTML=`<table style="width:100%;border-collapse:collapse">
+    <thead><tr style="background:var(--surface2)">
+      <th style="${th}">車款</th><th style="${th}">戰場</th>
+      <th style="${th};text-align:right">本月監測投放</th>
+      <th style="${th};text-align:right">本月掛牌</th>
+      <th style="${th};text-align:right">掛牌 MoM</th>
+      <th style="${th};text-align:center">關係</th>
+    </tr></thead><tbody>${rows.map(r=>{
+      const [lab,col]=cls(r);
+      const isNis=r.brand==='NISSAN';
+      return `<tr${isNis?' style="background:rgba(200,245,90,.05)"':''}>
+        <td style="${td};color:${isNis?'var(--accent)':'var(--text)'}"><b>${r.brand}</b> ${r.name}</td>
+        <td style="${td};color:var(--text3);font-size:11px">${r.bg.replace(/^戰場./,'')}</td>
+        <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:${r.sp>=VSREG_HI?'var(--text)':'var(--text3)'}">${r.sp>0?(r.sp/10).toFixed(1)+' 萬':'未監測到'}</td>
+        <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:var(--text)">${r.reg.toLocaleString()} 台</td>
+        <td style="${td};text-align:right;font-family:'DM Mono',monospace;color:${r.mom==null?'var(--text3)':r.mom>=0?'#34d399':'#f87171'}">${r.mom==null?'—':(r.mom>=0?'+':'−')+Math.abs(r.mom).toFixed(1)+'%'}</td>
+        <td style="${td};text-align:center"><span style="font-family:'DM Mono',monospace;font-size:10px;color:${col};border:1px solid ${col}55;border-radius:4px;padding:2px 8px">${lab}</span></td>
+      </tr>`;}).join('')}</tbody></table>`;
+}
+
 // buildNielsenCharts 在各月份分支內會提早 return，故統一在外層包裝加掛 ESOV 與時間軸
 {
   const _obnc=buildNielsenCharts;
@@ -1746,9 +1850,16 @@ function renderArenaMap(mo){
     _obnc();
     renderNielsenFocus(nielsenPeriod);
     renderArenaMap(nielsenPeriod);
+    renderVsReg(nielsenPeriod);
+    renderCoverChart();
     buildBrandTimeline();
   };
 }
+// 參考數據預設收合；canvas 在 display:none 容器內量不到寬度，展開時要重建一次
+document.addEventListener('DOMContentLoaded',()=>{
+  const dt=document.getElementById('nielsenRefDetails');
+  if(dt) dt.addEventListener('toggle',()=>{ if(dt.open) setTimeout(buildNielsenCharts,30); });
+});
 
 // 📦 資料已抽離 → data/strategy.js（品牌策略 STRAT_DATA / CASES）
 
