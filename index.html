@@ -289,26 +289,14 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     <!-- 月份頁籤由 NIELSEN_MONTHLY 動態產生（見 index.html 中 ALL_MONTHS 的說明） -->
     <div class="tab-group" id="nielsenPeriodGroup"></div>
   </div>
-  <!-- ① 這個月的資料能不能信？——聲明、涵蓋度、版位數趨勢三者合併，取代原本 6×6 的 KPI 矩陣 -->
-  <div class="chart-card full" style="margin-bottom:16px">
-    <div class="card-header">
-      <span class="card-title">① 這個月的資料能不能信？<span class="info-tip" data-tip="監測版位數是判斷「是否只看到該品牌買法的一角」最直接的指標。版位數少於 10 個，或單一版位超過 80%，代表樣本不完整，當月金額不可當作該品牌的媒體預算。">ⓘ</span></span>
-      <span class="card-tag">監測涵蓋度</span>
-    </div>
-    <div style="background:rgba(251,146,60,.08);border-left:3px solid #fb923c;border-radius:6px;padding:9px 14px;margin-bottom:14px;font-size:11px;color:#b0b8cc;line-height:1.7">
-      <b style="color:#fb923c;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">AdIntel 看得到什麼</b>　只有<b style="color:#e8eaf0">監測站台上的 Display／Video 版面</b>。<b style="color:#e8eaf0">完全不含</b> LINE、TikTok、搜尋廣告（SEM／PMax）、Google 聯播網、8891／U-CAR、車媒業配與 KOL；Meta 僅抓得到網頁版版位（兩個月全車業 91.4 萬、佔 0.18%）。已證實 2026/11 NISSAN 實際投放約 300 萬元而監測僅 1.1 萬（0.4%）。<b style="color:#fbbf24">金額不可當預算讀，請看版位與車款。</b>
-    </div>
-    <div id="nielsenKpiRow" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px"></div>
-    <div class="card-header" style="margin-top:4px">
-      <span class="card-title" style="font-size:12px">監測版位數 — 月趨勢<span class="info-tip" data-tip="版位數比金額誠實：它直接反映 AdIntel 這個月「看到了多少」。NISSAN 自 2026/04 起由 90 個版位驟降至 3 個，而 11 月實際投放約 300 萬，可見是買法轉向不可見通路，不是投放停止。">ⓘ</span></span>
-      <span class="card-tag">涵蓋穩定度，比金額誠實</span>
-    </div>
-    <div class="chart-wrap" style="height:180px"><canvas id="nielsenCoverChart"></canvas></div>
+  <!-- 口徑提醒壓成一行：完整說明與各品牌涵蓋度移到參考數據區 -->
+  <div style="border-left:3px solid #fb923c;background:rgba(251,146,60,.06);border-radius:5px;padding:7px 13px;margin-bottom:14px;font-size:11px;color:#8896b0;line-height:1.6">
+    <b style="color:#fb923c;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">口徑</b>　AdIntel 只看得到<b style="color:#b0b8cc">監測站台上的 Display／Video 版面</b>，不含 LINE、搜尋廣告、Google 聯播網、8891／U-CAR、車媒業配與 KOL。<b style="color:#fbbf24">金額不可當預算讀，請看版位與車款。</b><span style="color:var(--text3)">　完整說明與各品牌監測涵蓋度見下方「參考數據」。</span>
   </div>
-  <!-- 第二層：把重心從「花多少錢」轉到 AdIntel 真正可靠的維度 —— 推什麼車、在哪裡有版面 -->
+  <!-- 三個主區塊：把重心從「花多少錢」轉到 AdIntel 真正可靠的維度 —— 推什麼車、在哪裡有版面、賣得如何 -->
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
-      <span class="card-title">② 誰在推什麼車？<span class="info-tip" data-tip="以 Nielsen 監測到的素材歸屬車款計算，顯示各車款佔該品牌當月監測投放的比重。此處看的是「品牌把力氣放在哪幾款車」的相對順序，不受監測金額絕對值失真的影響，比跨品牌比金額可靠。">ⓘ</span></span>
+      <span class="card-title">① 誰在推什麼車？<span class="info-tip" data-tip="以 Nielsen 監測到的素材歸屬車款計算，顯示各車款佔該品牌當月監測投放的比重。此處看的是「品牌把力氣放在哪幾款車」的相對順序，不受監測金額絕對值失真的影響，比跨品牌比金額可靠。">ⓘ</span></span>
       <span class="card-tag">投放重心 · 佔各品牌監測投放比重</span>
     </div>
     <div id="nielsenFocusGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px"></div>
@@ -318,7 +306,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   </div>
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
-      <span class="card-title">③ 誰在哪裡有版面？<span class="info-tip" data-tip="AdIntel 對「站台直接採購的 Display／Video 版面」捕捉是準確的，因此這張表能可靠回答「誰在車主決策場域有版面、誰沒有」。這是本頁最可信的一張圖。數值為該場域佔該品牌當月監測投放的比重。">ⓘ</span></span>
+      <span class="card-title">② 誰在哪裡有版面？<span class="info-tip" data-tip="AdIntel 對「站台直接採購的 Display／Video 版面」捕捉是準確的，因此這張表能可靠回答「誰在車主決策場域有版面、誰沒有」。這是本頁最可信的一張圖。數值為該場域佔該品牌當月監測投放的比重。">ⓘ</span></span>
       <span class="card-tag">AdIntel 最可信的一張表</span>
     </div>
     <div id="nielsenArenaMap" style="overflow-x:auto"></div>
@@ -330,7 +318,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   <!-- ④ 投了之後賣得如何？四戰場追蹤車款的投放 × 掛牌對照 -->
   <div class="chart-card full" style="margin-bottom:16px">
     <div class="card-header">
-      <span class="card-title">④ 投了之後賣得如何？<span class="info-tip" data-tip="把四戰場 27 款追蹤車款的當月監測投放與掛牌擺在一起。以 100 萬元為高低投放分界，配合掛牌 MoM 的正負，分成四種關係。單月對照只呈現同時性，不證明因果——掛牌同時受產品週期、交車排程與促銷影響。">ⓘ</span></span>
+      <span class="card-title">③ 投了之後賣得如何？<span class="info-tip" data-tip="把四戰場 27 款追蹤車款的當月監測投放與掛牌擺在一起。以 100 萬元為高低投放分界，配合掛牌 MoM 的正負，分成四種關係。單月對照只呈現同時性，不證明因果——掛牌同時受產品週期、交車排程與促銷影響。">ⓘ</span></span>
       <span class="card-tag">投放 × 掛牌，同月對照</span>
     </div>
     <div id="nielsenVsReg" style="overflow-x:auto"></div>
@@ -343,10 +331,26 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   <!-- 以下為參考數據：全部在回答「誰花了多少錢／多便宜／多少曝光」，而本頁資料不適合跨品牌回答這類問題，故預設收合 -->
   <details id="nielsenRefDetails" style="margin-bottom:16px">
     <summary style="cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:11px 16px;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--text2);list-style:none">
-      📊 參考數據（金額、Display／Video、CPM、曝光量、份額趨勢、渠道組合、整合時間軸、監測總覽、素材截圖）
+      📊 參考數據（監測涵蓋度、金額、Display／Video、CPM、曝光量、份額趨勢、渠道組合、整合時間軸、監測總覽、素材截圖）
       <span style="color:var(--text3);font-size:10px;margin-left:8px">— 這些都在比較跨品牌金額與效率，本頁資料不適合回答，點開前請先讀上方 ① 的口徑說明</span>
     </summary>
     <div style="padding-top:16px">
+  <!-- 監測涵蓋度：判斷某品牌當月是否只看到一角，以及 NISSAN 自 2026/04 起的斷層 -->
+  <div class="chart-card full" style="margin-bottom:16px">
+    <div class="card-header">
+      <span class="card-title">監測涵蓋度<span class="info-tip" data-tip="監測版位數是判斷「是否只看到該品牌買法的一角」最直接的指標。版位數少於 10 個，或單一版位超過 80%，代表樣本不完整，當月金額不可當作該品牌的媒體預算。">ⓘ</span></span>
+      <span class="card-tag">先看這裡，再看金額</span>
+    </div>
+    <div style="background:rgba(251,146,60,.08);border-left:3px solid #fb923c;border-radius:6px;padding:9px 14px;margin-bottom:14px;font-size:11px;color:#b0b8cc;line-height:1.7">
+      <b style="color:#fb923c;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em">AdIntel 看得到什麼</b>　只有<b style="color:#e8eaf0">監測站台上的 Display／Video 版面</b>。<b style="color:#e8eaf0">完全不含</b> LINE、TikTok、搜尋廣告（SEM／PMax）、Google 聯播網、8891／U-CAR、車媒業配與 KOL；Meta 僅抓得到網頁版版位（兩個月全車業 91.4 萬、佔 0.18%）。已證實 2026/11 NISSAN 實際投放約 300 萬元而監測僅 1.1 萬（0.4%）。<b style="color:#fbbf24">金額不可當預算讀，請看版位與車款。</b>
+    </div>
+    <div id="nielsenKpiRow" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px"></div>
+    <div class="card-header" style="margin-top:4px">
+      <span class="card-title" style="font-size:12px">監測版位數 — 月趨勢<span class="info-tip" data-tip="版位數比金額誠實：它直接反映 AdIntel 這個月「看到了多少」。NISSAN 自 2026/04 起由 90 個版位驟降至 3 個，而 11 月實際投放約 300 萬，可見是買法轉向不可見通路，不是投放停止。">ⓘ</span></span>
+      <span class="card-tag">涵蓋穩定度，比金額誠實</span>
+    </div>
+    <div class="chart-wrap" style="height:180px"><canvas id="nielsenCoverChart"></canvas></div>
+  </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
     <div class="chart-card">
       <div class="card-header"><span class="card-title" id="nielsenChart1Title">各品牌廣告花費<span class="info-tip" data-tip="Spend 為 Nielsen 估算之數位廣告花費，僅含可監測的 Display／Video，不含電視、報紙、廣播、戶外，FB／LINE 等封閉平台亦偵測不完整。適合品牌間相對比較與跨月趨勢，不代表實際媒體總投資。">ⓘ</span></span><span class="card-tag" id="nielsenChart1Tag">萬元 · Nielsen估算</span></div>
@@ -517,19 +521,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261202f"></script>
-<script src="data/registrations.js?v=20261202f"></script>
-<script src="data/intel.js?v=20261202f"></script>
-<script src="data/promos.js?v=20261202f"></script>
-<script src="data/nielsen.js?v=20261202f"></script>
-<script src="data/strategy.js?v=20261202f"></script>
-<script src="data/q1_report.js?v=20261202f"></script>
-<script src="data/comp.js?v=20261202f"></script>
-<script src="data/kol.js?v=20261202f"></script>
-<script src="data/opview.js?v=20261202f"></script>
-<script src="data/launch.js?v=20261202f"></script>
-<script src="data/actions.js?v=20261202f"></script>
-<script src="data/models.js?v=20261202f"></script>
+<script src="data/creatives.js?v=20261202g"></script>
+<script src="data/registrations.js?v=20261202g"></script>
+<script src="data/intel.js?v=20261202g"></script>
+<script src="data/promos.js?v=20261202g"></script>
+<script src="data/nielsen.js?v=20261202g"></script>
+<script src="data/strategy.js?v=20261202g"></script>
+<script src="data/q1_report.js?v=20261202g"></script>
+<script src="data/comp.js?v=20261202g"></script>
+<script src="data/kol.js?v=20261202g"></script>
+<script src="data/opview.js?v=20261202g"></script>
+<script src="data/launch.js?v=20261202g"></script>
+<script src="data/actions.js?v=20261202g"></script>
+<script src="data/models.js?v=20261202g"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
