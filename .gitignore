@@ -1,1 +1,3 @@
+# 知識庫匯出的 zip 是建置產物，可用 tools/export_for_claude.js 重新產生，不進版控
 export/*.zip
+carmarket-pulse-知識庫-*.zip
