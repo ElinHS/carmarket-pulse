@@ -1,6 +1,6 @@
 # 數位廣告投放監測（Nielsen AdIntel）
 
-> 來源：carmarket-pulse 儀表板，匯出日 2026-12-02
+> 來源：carmarket-pulse 儀表板，匯出日 2026-12-10
 > ⚠ **先讀這段再用本檔的任何數字。**
 
 Nielsen AdIntel 只監測特定站台上的 **Display／Video 素材**。它回答得了「誰在 Mobile01、Yahoo 這些比價場域有版面」，回答不了「誰花了多少錢」。
