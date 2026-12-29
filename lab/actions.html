@@ -937,6 +937,20 @@ function exportActionsCSV(){
   downloadCSV(rows,`品牌行動×銷量_${brand.label}.csv`);
 }
 
+// 促銷與 Nielsen 的月份頁籤改由資料推導後動態產生，新增月份不必再改 index.html。
+// 必須在還原 hash 的 IIFE 之前執行，否則那段 clickBtn() 會找不到按鈕。
+(function buildMonthTabs(){
+  const mk=(groupId,months,fnName,current)=>{
+    const g=document.getElementById(groupId);
+    if(!g) return;
+    g.innerHTML=months.map(mo=>
+      `<button class="tab-btn${mo===current?' active':''}" onclick="${fnName}('${mo}',event)">${MONTH_LABELS[mo]||mo}</button>`
+    ).join('');
+  };
+  mk('promoMonthGroup',   MONTHS_AVAIL,                   'setPromoMonth',    promoMonth);
+  mk('nielsenPeriodGroup',Object.keys(NIELSEN_MONTHLY),   'setNielsenPeriod', nielsenPeriod);
+})();
+
 document.addEventListener('DOMContentLoaded',()=>buildActionsPage());
 </script>
 </body></html>
