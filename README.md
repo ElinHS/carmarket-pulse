@@ -7,7 +7,8 @@
 ## 專案結構
 
 ```
-index.html            頁面版型與全部程式邏輯（不含資料）
+index.html            頁面版型與主要程式邏輯（不含資料）
+home.js               「本月決策」首頁（六品牌可切換；輸贏判讀門檻在檔案開頭）
 data/                 純資料檔，每月更新只改這裡
   registrations.js    NISSAN 各車款月掛牌數（RAW）
   comp.js             競品掛牌比對（COMP_DATA）
@@ -17,6 +18,7 @@ data/                 純資料檔，每月更新只改這裡
   opview.js           Opview 社群聲量（OPVIEW_MONTHLY）
   launch.js           品牌動態／上市時程（LAUNCH_2026；另導出扁平 LAUNCH_CALENDAR 供時間軸 tooltip）
   actions.js          品牌行動×銷量 手動補強事件庫（ACTIONS）
+  decisions.js        本月決策首頁的待決定事項（人工撰寫，每月每品牌最多三則）
   strategy.js         品牌策略大表（STRAT_DATA / CASES）
   q1_report.js        Q1 整合報告（Q1_AD / Q1_PROMO_SUMMARY / Q1_REG）
   kol.js              車媒 / KOL 名錄（KOL_DATA）
