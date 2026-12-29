@@ -93,6 +93,34 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   #page-nielsen .vs-full{display:none}
   #page-nielsen .vs-short{display:inline}
 }
+/* ── 本月決策首頁：內文 14px 以上、註解 12px 以上 ── */
+#page-home{max-width:1240px;margin:0 auto;font-size:15px;line-height:1.65}
+#page-home h1,#page-home h2,#page-home h3{color:#fff;font-weight:600;text-wrap:balance}
+.hm-brands{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.hm-brands button{min-height:44px;padding:8px 18px;border:1px solid var(--border2);border-radius:6px;background:none;color:var(--text2);font:500 14px 'Noto Sans TC',sans-serif;cursor:pointer}
+.hm-brands button:hover{color:#fff;border-color:var(--text3)}
+.hm-brands button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.hm-brands button:focus-visible,#page-home summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.hm-head{margin-bottom:36px}.hm-head h1{font-size:28px;line-height:1.45;margin:6px 0 10px;max-width:32em}.hm-head p{color:var(--text2)}
+#page-home section{margin-bottom:36px}
+.hm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}.hm-h h2{font-size:20px}.hm-h span{font-size:14px;color:var(--text2)}
+.hm-h .hm-tag{color:var(--yellow)}
+.hm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;align-items:start}
+.hm-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px;max-width:420px}
+.hm-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;min-height:50px}.hm-top h3{font-size:17px;line-height:1.4}.hm-top span{font-size:13px;color:var(--text3)}
+.hm-v{white-space:nowrap;font-size:15px;color:var(--text2)}.odd .hm-v{color:var(--yellow)}.win .hm-v{color:var(--green)}.lose .hm-v{color:var(--red)}
+.hm-num{margin:10px 0;color:var(--text2)}.hm-num b{font-size:30px;color:#fff;font-variant-numeric:tabular-nums}.hm-num span{display:block;font-size:13px;min-height:21px}
+.hm-card dl div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--border)}
+.hm-card dt{color:var(--text2);font-size:14px}.hm-card dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-note{font-size:13px;color:var(--text2);margin-top:8px}.hm-sl{font-size:12px;color:var(--text3);margin-top:12px}
+.hm-spark{display:block;width:100%;height:40px}.hm-spark polyline{fill:none;stroke:var(--text3);stroke-width:2;stroke-linejoin:round}.hm-spark circle{fill:#fff}
+#page-home summary{cursor:pointer;color:var(--accent2);font-size:14px;min-height:32px;padding-top:6px}
+#page-home details p{font-size:14px;color:var(--text2);margin:8px 0;overflow-wrap:anywhere}#page-home details p b{display:block;color:var(--text);font-weight:500}
+.hm-list{list-style:none;border-top:1px solid var(--border2)}.hm-list li{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border)}
+.hm-n{font-size:20px;color:var(--text3);width:20px;flex-shrink:0;font-variant-numeric:tabular-nums}.hm-d{max-width:52em}.hm-d h3{font-size:17px;margin-bottom:8px}
+.hm-d p{color:var(--text2);padding-left:84px;text-indent:-84px}.hm-d p>*{text-indent:0}.hm-d p b{display:inline-block;width:84px;font-weight:400;color:var(--text3)}
+.hm-d em{font-style:normal;margin-right:10px;color:#fff}.hm-d em.c3{color:var(--green)}.hm-d em.c2{color:var(--yellow)}.hm-d em.c1{color:var(--accent3)}
+@media(max-width:700px){.hm-head h1{font-size:22px}.hm-brands{display:grid;grid-template-columns:repeat(3,1fr)}.hm-brands button{padding:8px 4px}.hm-card{max-width:none}.hm-list li{gap:10px}}
 .chart-card.full{width:100%}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
 .card-title{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--text2)}
@@ -190,7 +218,8 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <body>
 <div id="app">
 <div id="navBar">
-  <button class="nav-tab active" data-page="sales" onclick="switchPage('sales',event)">📊 掛牌數追蹤</button>
+  <button class="nav-tab active" data-page="home" onclick="switchPage('home',event)">本月決策</button>
+  <button class="nav-tab" data-page="sales" onclick="switchPage('sales',event)">📊 掛牌數追蹤</button>
   <button class="nav-tab" data-page="comp" onclick="switchPage('comp',event)">🔍 競品掛牌比對</button>
   <!-- 🧩 品牌行動×銷量頁籤暫時隱藏（2026/09）：頁面、程式與 data/actions.js 均保留，
        獨立測試頁見 lab/actions.html。恢復方式：解除下面這行註解。
@@ -210,8 +239,11 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 -->
 <div id="pageWrap">
 
+<!-- PAGE 0: 本月決策（程式在 home.js，質化判讀在 data/decisions.js）-->
+<div class="page active" id="page-home"><div id="homeBody"></div></div>
+
 <!-- PAGE 1: 掛牌數追蹤 -->
-<div class="page active" id="page-sales">
+<div class="page" id="page-sales">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
     <div style="display:flex;align-items:center;gap:10px">
       <span style="background:rgba(200,245,90,.1);border:1px solid rgba(200,245,90,.3);color:var(--accent);font-family:'DM Mono',monospace;font-size:10px;padding:3px 10px;border-radius:3px;letter-spacing:.08em">NISSAN 掛牌追蹤</span>
@@ -599,19 +631,21 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 <!-- ⚠ 資料檔後面的 ?v=YYYYMMDD 是快取破除用的版本戳。GitHub Pages 會讓瀏覽器
      快取這些 .js，不加版本戳的話更新完資料要等快取過期才看得到新內容。
      每次更新 data/ 底下任何檔案後，請把所有 ?v= 一起改成當天日期。 -->
-<script src="data/creatives.js?v=20261229b"></script>
-<script src="data/registrations.js?v=20261229b"></script>
-<script src="data/intel.js?v=20261229b"></script>
-<script src="data/promos.js?v=20261229b"></script>
-<script src="data/nielsen.js?v=20261229b"></script>
-<script src="data/strategy.js?v=20261229b"></script>
-<script src="data/q1_report.js?v=20261229b"></script>
-<script src="data/comp.js?v=20261229b"></script>
-<script src="data/kol.js?v=20261229b"></script>
-<script src="data/opview.js?v=20261229b"></script>
-<script src="data/launch.js?v=20261229b"></script>
-<script src="data/actions.js?v=20261229b"></script>
-<script src="data/models.js?v=20261229b"></script>
+<script src="data/creatives.js?v=20261229c"></script>
+<script src="data/registrations.js?v=20261229c"></script>
+<script src="data/intel.js?v=20261229c"></script>
+<script src="data/promos.js?v=20261229c"></script>
+<script src="data/nielsen.js?v=20261229c"></script>
+<script src="data/strategy.js?v=20261229c"></script>
+<script src="data/q1_report.js?v=20261229c"></script>
+<script src="data/comp.js?v=20261229c"></script>
+<script src="data/kol.js?v=20261229c"></script>
+<script src="data/opview.js?v=20261229c"></script>
+<script src="data/launch.js?v=20261229c"></script>
+<script src="data/actions.js?v=20261229c"></script>
+<script src="data/models.js?v=20261229c"></script>
+<script src="data/decisions.js?v=20261229c"></script>
+<script src="home.js?v=20261229c"></script>
 <script>
 
 // 📦 資料已抽離 → data/creatives.js（素材 base64 圖庫（window._cac 預載 / Q1_CREATIVE_IMGS））
@@ -622,6 +656,7 @@ const ML=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月'
 const MC={kicks:'#c8f55a',kickse:'#7dd3fc',sentra:'#a78bfa',xtrail:'#f97316',xtraile:'#fb923c',ariya:'#34d399'};
 const MLab={kicks:'Kicks',kickse:'Kicks e-POWER',sentra:'Sentra',xtrail:'X-Trail 汽油版',xtraile:'X-Trail e-POWER',ariya:'ARIYA'};
 let currentView='both',charts={};
+const LATEST_YR=RAW[RAW.length-1].yr; // 「全部」視圖的明細與同期比較以最新年度為準
 
 // ── 自訂月份區間（設定後優先於年度頁籤，影響趨勢/比例圖）──
 let rangeFrom=null, rangeTo=null; // 格式：yr*100+mo，例 202503
@@ -657,7 +692,7 @@ function clearRange(){
   document.getElementById('rangeClear').style.display='none';
   updateAll();
 }
-function setView(v,e){currentView=v;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));if(e)e.target.classList.add('active');updateAll()}
+function setView(v,e){currentView=v;document.querySelectorAll('#page-sales .tab-btn').forEach(b=>b.classList.remove('active'));if(e)e.target.classList.add('active');updateAll()}
 function fmtN(n){return n.toLocaleString()}
 // ── CSV 匯出共用工具（純前端，無外部依賴；BOM 供 Excel 正確開啟中文）──
 function csvEscape(v){
@@ -681,7 +716,7 @@ function exportTableCSV(tableEl,filename){
 }
 // 掛牌數追蹤：車款 × 月份明細
 function exportSalesCSV(){
-  const yr=currentView==='2026'?2026:currentView==='2025'?2025:currentView==='2024'?2024:2025;
+  const yr=currentView==='2026'?2026:currentView==='2025'?2025:currentView==='2024'?2024:LATEST_YR;
   const data=RAW.filter(r=>r.yr===yr);
   const models=['kicks','kickse','sentra','xtrail','xtraile','ariya'];
   const rows=[['車款',...ML,'年度累計']];
@@ -690,7 +725,7 @@ function exportSalesCSV(){
     rows.push([MLab[k],...mos,data.reduce((s,r)=>s+r[k],0)]);
   });
   const tots=ML.map((_,mi)=>{const row=data.find(r=>r.mo===mi+1);return row?total(row):''});
-  rows.push(['全品牌合計',...tots,data.reduce((s,r)=>s+total(r),0)]);
+  rows.push(['NISSAN 六車款合計',...tots,data.reduce((s,r)=>s+total(r),0)]);
   downloadCSV(rows,`NISSAN掛牌明細_${yr}.csv`);
 }
 // 競品掛牌比對：目前選擇級距的競品 × 月份表
@@ -761,12 +796,12 @@ function buildKPI(){
   const ytd=latYr.reduce((s,r)=>s+total(r),0),prevYtd=prevYr.slice(0,latYr.length).reduce((s,r)=>s+total(r),0);
   const lt=total(lat),pt=total(prev);
   const kpis=[
-    {label:'最新月掛牌數',value:fmtN(lt),sub:`${lat.yr}年 ${lat.mo}月`,delta:lt-pt,deltaRef:pt,ac:'var(--accent)'},
-    {label:`${lat.yr}年 YTD 累計`,value:fmtN(ytd),sub:`截至 ${lat.mo}月`,delta:ytd-prevYtd,deltaRef:prevYtd,ac:'var(--accent2)'},
+    {label:'最新月掛牌數',value:fmtN(lt),sub:`${lat.yr}年 ${lat.mo}月`,delta:lt-pt,deltaRef:pt,vs:'比上月',ac:'var(--accent)'},
+    {label:`${lat.yr}年 YTD 累計`,value:fmtN(ytd),sub:`截至 ${lat.mo}月`,delta:ytd-prevYtd,deltaRef:prevYtd,vs:'比去年同期',ac:'var(--accent2)'},
     {label:'領跑車款',value:(()=>{const k=['kicks','kickse','sentra','xtrail','xtraile','ariya'];const b=k.reduce((a,c)=>lat[a]>lat[c]?a:c);return MLab[b]})(),sub:(()=>{const k=['kicks','kickse','sentra','xtrail','xtraile','ariya'];const b=k.reduce((a,c)=>lat[a]>lat[c]?a:c);return fmtN(lat[b])+' 台'})(),delta:null,ac:(()=>{const k=['kicks','kickse','sentra','xtrail','xtraile','ariya'];const b=k.reduce((a,c)=>lat[a]>lat[c]?a:c);return MC[b]})()},
   ];
   document.getElementById('kpiRow').innerHTML=kpis.map(k=>{
-    let dh='';if(k.delta!==null){const up=k.delta>=0,ps=k.deltaRef?Math.abs(k.delta/k.deltaRef*100).toFixed(1)+'%':'';dh=`<span class="kpi-delta ${up?'up':'down'}">${up?'▲':'▼'} ${ps}</span>`}
+    let dh='';if(k.delta!==null){const up=k.delta>=0,ps=k.deltaRef?Math.abs(k.delta/k.deltaRef*100).toFixed(1)+'%':'';dh=`<span class="kpi-delta ${up?'up':'down'}">${k.vs||''} ${up?'▲':'▼'} ${ps}</span>　`}
     return `<div class="kpi-card" style="--accent-color:${k.ac}"><div class="kpi-label">${k.label}</div><div class="kpi-value" style="color:#fff;font-size:32px;font-weight:700">${k.value}</div><div class="kpi-sub">${dh}<span>${k.sub}</span></div></div>`
   }).join('');
 }
@@ -795,7 +830,7 @@ function buildStackedChart(){
   charts.stacked=new Chart(ctx,{type:'bar',data:{labels,datasets:models.map(k=>({label:MLab[k],data:data.map(r=>r[k]),backgroundColor:MC[k]+'bb',borderColor:MC[k],borderWidth:0,borderRadius:1}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8892a4',font:{size:10},boxWidth:10,boxHeight:10,padding:8}},tooltip:{backgroundColor:'#1a1e28',borderColor:'#2e3548',borderWidth:1,bodyColor:'#e8eaf0',titleColor:'#8892a4'}},scales:{x:{stacked:true,ticks:{color:'#8896b0',font:{size:10},maxRotation:45},grid:{color:'#1a1e28'},border:{color:'#252a38'}},y:{stacked:true,ticks:{color:'#8896b0',font:{size:10}},grid:{color:'#1a1e28'},border:{color:'#252a38'}}}}});
 }
 function buildYoyGrid(){
-  const base=currentView==='2026'?2025:currentView==='2025'?2024:currentView==='2024'?2023:2024,cmp=base+1;
+  const base=currentView==='2026'?2025:currentView==='2025'?2024:currentView==='2024'?2023:LATEST_YR-1,cmp=base+1;
   const bd=RAW.filter(r=>r.yr===base),cd=RAW.filter(r=>r.yr===cmp);
   let html='';
   ML.forEach((_,i)=>{
@@ -807,7 +842,7 @@ function buildYoyGrid(){
   document.getElementById('yoyTag').textContent=`${base} vs ${cmp}`;
 }
 function buildModelTable(){
-  const yr=currentView==='2026'?2026:currentView==='2025'?2025:currentView==='2024'?2024:2025;
+  const yr=currentView==='2026'?2026:currentView==='2025'?2025:currentView==='2024'?2024:LATEST_YR;
   const data=RAW.filter(r=>r.yr===yr);
   document.getElementById('tableTag').textContent=yr+'年';
   const models=['kicks','kickse','sentra','xtrail','xtraile','ariya'];
@@ -820,7 +855,7 @@ function buildModelTable(){
   });
   const tots=ML.map((_,mi)=>{const row=data.find(r=>r.mo===mi+1);return row?total(row):null});
   const gt=data.reduce((s,r)=>s+total(r),0);
-  html+=`<tr style="border-top:1px solid var(--border2)"><td style="font-weight:500;color:var(--text)">全品牌合計</td>${tots.map(v=>`<td style="color:var(--text);font-weight:500">${v!==null?fmtN(v):'—'}</td>`).join('')}<td style="color:var(--accent);font-weight:500">${fmtN(gt)}</td><td style="color:var(--accent)">${(gt/data.length).toFixed(0)}</td></tr>`;
+  html+=`<tr style="border-top:1px solid var(--border2)"><td style="font-weight:500;color:var(--text)">NISSAN 六車款合計</td>${tots.map(v=>`<td style="color:var(--text);font-weight:500">${v!==null?fmtN(v):'—'}</td>`).join('')}<td style="color:var(--accent);font-weight:500">${fmtN(gt)}</td><td style="color:var(--accent)">${(gt/data.length).toFixed(0)}</td></tr>`;
   document.getElementById('modelTbody').innerHTML=html;
 }
 
@@ -958,7 +993,7 @@ const MONTH_LABELS={jan:'1月',feb:'2月',mar:'3月',apr:'4月',may:'5月',jun:'
 const MONTH_NUM=mo=>String(ALL_MONTHS.indexOf(mo)+1).padStart(2,'0');
 // 促銷：PROMO 任一列有該月欄位即視為已收錄（'—' 代表當月無方案，仍算已收錄）
 const MONTHS_AVAIL=ALL_MONTHS.filter(mo=>PROMO.some(r=>r[mo]!=null));
-let promoMonth='jan', promoBrand='ALL';
+let promoMonth=MONTHS_AVAIL[MONTHS_AVAIL.length-1], promoBrand='ALL'; // 預設最新月份
 
 // 📦 資料已抽離 → data/promos.js（競品促銷方案 PROMO）
 
@@ -1104,7 +1139,7 @@ function buildPromoTable(){
 
 // 📦 資料已抽離 → data/nielsen.js（Nielsen 廣告監測 NIELSEN_MONTHLY / NIELSEN_BRANDS / NIELSEN_VEHICLES / CPR_DATA）
 
-let nielsenPeriod = 'jan';
+let nielsenPeriod = Object.keys(NIELSEN_MONTHLY).pop(); // 預設最新月份
 
 function setNielsenPeriod(p, e){
   if(!NIELSEN_MONTHLY[p]) return;
@@ -1882,7 +1917,8 @@ function renderVsReg(moKey){
   // 標籤刻意保持中性：這是「投放高低 × 自身掛牌動能」的象限，不是因果判語。
   // 以 MoM 正負為軸，所以級距冠軍只要 MoM 轉負也會落在「下跌」側。
   const cls=r=>{
-    const hi=r.sp>=VSREG_HI, up=r.mom!=null&&r.mom>=0;
+    if(r.mom==null) return ['無前月可比','var(--text3)','無前月'];
+    const hi=r.sp>=VSREG_HI, up=r.mom>=0;
     if(hi&&up)  return ['高投放 × 成長','#34d399','高↑'];
     if(hi&&!up) return ['高投放 × 下跌','#f87171','高↓'];
     if(!hi&&up) return ['低投放 × 成長','#fbbf24','低↑'];
@@ -2419,7 +2455,7 @@ function buildCompTable() {
 
   const thStyle = `padding:8px 12px;text-align:right;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.06em`;
   const thStyleL = thStyle.replace('text-align:right','text-align:left');
-  const moToNum = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6};
+  const moToNum = Object.fromEntries(ALL_MONTHS.map((mo,i)=>[mo,i+1])); // 由月份清單推導，避免只比到年中
 
   let html = `<thead><tr style="background:var(--surface2)">
     <th style="${thStyleL}">排名</th><th style="${thStyleL}">品牌 / 車款</th>`;
@@ -2773,6 +2809,7 @@ function switchPage(p,e){
   if(e) e.target.classList.add('active');
   if(p==='nielsen') setTimeout(buildNielsenCharts,80);
   if(p==='strategy'){ showStrat(currentStrat,null); buildCaseStudies(); }
+  if(p==='home') buildHomePage();
   if(p==='comp') setTimeout(buildCompSection,80);
   if(p==='kol'){ buildKolProfiles(); setKolView(kolView,null); }
   if(p==='actions') buildActionsPage();
@@ -3049,6 +3086,8 @@ async function buildNielsenBrandCards(period){
 buildIntelNav();
 const lastItem=document.querySelector('.intel-nav-item:last-child');
 if(lastItem) showIntel(INTEL.length-1,lastItem);
+document.getElementById('q1Banner').style.display=['jan','feb','mar'].includes(promoMonth)?'':'none';
+document.getElementById('nielsenPeriodLabel').textContent=`2026/${MONTH_NUM(nielsenPeriod)} ｜ 六品牌數位廣告監測`;
 buildPromoTable();
 updateAll();
 buildKolProfiles();
@@ -3102,7 +3141,7 @@ const BRAND_PROMO_MO = (function(){
   const btnLc = document.createElement('button');
   btnLc.className = 'nav-tab'; btnLc.textContent = '🗓 品牌動態'; btnLc.dataset.page = 'launch';
   btnLc.onclick = e=>switchPage('launch',e);
-  nav.insertBefore(btnLc, nav.firstElementChild);
+  nav.insertBefore(btnLc, nav.querySelector('[data-page="sales"]')); // 首頁固定最前
   // 品牌行動×銷量頁籤若存在則固定排最前，月曆次之（該頁籤目前隱藏，此處為還原後生效）
   const btnAx = nav.querySelector('[data-page="actions"]');
   if(btnAx) nav.insertBefore(btnAx, nav.firstElementChild);
@@ -3961,9 +4000,10 @@ function exportActionsCSV(){
 (function(){
   let _restoring=false;
   let _intelIdx=INTEL.length-1;
-  window._hashPage='sales';
+  window._hashPage='home';
 
   const PAGE_STATE={
+    home:    ()=>[homeBrand],
     sales:   ()=>[currentView],
     comp:    ()=>[compModel],
     intel:   ()=>[INTEL[_intelIdx]?INTEL[_intelIdx].id:null],
@@ -3990,6 +4030,7 @@ function exportActionsCSV(){
     window[name]=function(...a){const r=orig.apply(this,a);try{if(fn)fn(...a)}catch(_){}writeHash();return r};
   }
   hook('switchPage',p=>{window._hashPage=p});
+  hook('setHomeBrand');
   hook('setView');
   hook('setCompModel');
   hook('setPromoMonth');
@@ -4017,6 +4058,7 @@ function exportActionsCSV(){
     try{
       navBtn.click();
       const a=parts[1],b=parts[2];
+      if(p==='home'&&a)     setHomeBrand(a);
       if(p==='sales'&&a)    clickBtn('#page-sales','setView',a);
       if(p==='comp'&&a)     clickBtn('#page-comp','setCompModel',a);
       if(p==='intel'&&a){
@@ -4046,6 +4088,8 @@ function exportActionsCSV(){
 })();
 
 // ── 月份頁籤產生器 ──
+
+buildHomePage();
 
 // ── 固定匯出按鈕（右下角）：依當前頁面匯出對應 CSV，無可匯出資料的頁面自動隱藏 ──
 const CSV_EXPORTERS={sales:exportSalesCSV,comp:exportCompCSV,promo:exportPromoCSV,nielsen:exportNielsenCSV,launch:exportLaunchCSV,kol:exportKolCSV,actions:exportActionsCSV};
